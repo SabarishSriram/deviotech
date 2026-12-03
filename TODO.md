@@ -15,7 +15,7 @@ Launch checklist, from a full review of the site on 2026-11-13. Do the **Before 
 
 ### Be honest in what you claim
 - [ ] **"250+ students enrolled"** shows on the home page and the Apply page (`hero.stats` and the apply page in `data/site.ts`). Use your real number, or replace it with something true (for example "9 tracks"). Misleading claims in ads can break advertising rules (ASCI) and consumer law.
-- [ ] **A made-up certificate verifies as genuine.** `data/certificates.ts` has "Aarav Sharma, DEVVY-2026-0001", and the home page's certificate widget and the verify page's example use that ID. Remove it, or turn it into a clearly labelled sample.
+- [ ] **Sample certificate ID on the home page.** The fake "Aarav Sharma" certificate is removed (2026-12-04), so `/verify` now says "not found" for every ID. But the home page hero widget and the "Get certified" step still show `DEVVY-2026-0001` with "Verified", and the verify box uses it as its example. Label those as a sample, or change the wording, so visitors don't try it and get "not found".
 - [ ] **"Senior developer mentors", "resume review", "code reviews"** — make sure you can deliver each promise on the home page for every student you take on.
 - [ ] **"Course" or "internship".** The site is mixed: page titles, search descriptions, share images, structured data and `public/certificate-template.svg` say "course"; the FAQ, the program terms, the program name in `data/site.ts` and the certificate picture in `components/docs/screens/welcome.tsx` say "internship". Pick one and make every place match.
 

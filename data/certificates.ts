@@ -14,13 +14,5 @@ export type Certificate = {
   status: "verified" | "revoked"
 }
 
-export const certificates: Certificate[] = [
-  {
-    id: "DEVVY-2026-0001",
-    studentName: "Aarav Sharma",
-    track: "full-stack",
-    project: "Campus event booking platform",
-    issueDate: "2026-09-30",
-    status: "verified",
-  },
-]
+// Empty until real certificates are issued. Every ID shows "not found" until then.
+export const certificates: Certificate[] = []

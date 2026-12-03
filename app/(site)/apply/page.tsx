@@ -5,6 +5,7 @@ import { ApplyForm } from "@/components/apply/apply-form"
 import { Widget } from "@/components/widgets/widget"
 import { applyPage, hero } from "@/data/site"
 import { isTrackSlug } from "@/data/tracks"
+import { isReferralCodeFormat, normalizeReferralCode } from "@/lib/referrals"
 
 export const metadata: Metadata = {
   title: applyPage.title,
@@ -12,11 +13,22 @@ export const metadata: Metadata = {
   alternates: { canonical: "/apply" },
 }
 
-/** Reads ?track= so track pages can deep-link into the form preselected, e.g. /apply?track=frontend */
+/**
+ * Reads ?track= so track pages can deep-link into the form preselected, e.g. /apply?track=frontend,
+ * and ?ref= so referral links fill the code in, e.g. /apply?ref=RAHUL49.
+ */
 async function ApplyFormWithQuery({ searchParams }: Pick<PageProps<"/apply">, "searchParams">) {
-  const { track } = await searchParams
+  const { track, ref } = await searchParams
   const initialTrack = typeof track === "string" && isTrackSlug(track) ? track : undefined
-  return <ApplyForm key={initialTrack ?? "none"} initialTrack={initialTrack} />
+  const refCode = typeof ref === "string" ? normalizeReferralCode(ref) : ""
+  const initialReferralCode = isReferralCodeFormat(refCode) ? refCode : undefined
+  return (
+    <ApplyForm
+      key={`${initialTrack ?? "none"}-${initialReferralCode ?? "none"}`}
+      initialTrack={initialTrack}
+      initialReferralCode={initialReferralCode}
+    />
+  )
 }
 
 const enrolled = hero.stats[0]

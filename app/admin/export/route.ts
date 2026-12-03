@@ -14,6 +14,8 @@ const columns: (keyof ApplicationRow)[] = [
   "github",
   "linkedin",
   "status",
+  "referral_code",
+  "discount",
   "motivation",
   "id",
 ]

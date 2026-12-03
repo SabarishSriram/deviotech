@@ -7,6 +7,7 @@ import { cn } from "@/lib/utils"
 
 const tabs = [
   { href: "/admin", label: "Applications", match: (path: string) => path === "/admin" || path.startsWith("/admin/applications") },
+  { href: "/admin/referrals", label: "Referrals", match: (path: string) => path.startsWith("/admin/referrals") },
   { href: "/admin/tracks", label: "Tracks", match: (path: string) => path.startsWith("/admin/tracks") },
 ]
 

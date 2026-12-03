@@ -1,10 +1,13 @@
-import { Check, KeyRound, Video, Wallet, type LucideIcon } from "lucide-react"
+import { BadgePercent, Check, KeyRound, Video, Wallet, type LucideIcon } from "lucide-react"
 import type { Metadata } from "next"
 import Link from "next/link"
+import { Suspense } from "react"
 
 import { FadeIn } from "@/components/fade-in"
 import { Button } from "@/components/ui/button"
-import { successPage } from "@/data/site"
+import { formatPrice, pricing, successPage } from "@/data/site"
+import { priceAfterDiscount } from "@/lib/referrals"
+import { findReferralCode } from "@/lib/referrals-server"
 
 export const metadata: Metadata = {
   title: "Application received",
@@ -13,7 +16,23 @@ export const metadata: Metadata = {
 
 const stepIcons: LucideIcon[] = [KeyRound, Video, Wallet]
 
-export default function ApplySuccessPage() {
+/** Confirms the referral discount. Looked up on the server, so editing the URL can't fake one. */
+async function ReferralNote({ searchParams }: Pick<PageProps<"/apply/success">, "searchParams">) {
+  const { ref } = await searchParams
+  const referral = typeof ref === "string" ? await findReferralCode(ref) : null
+  if (!referral) return null
+  return (
+    <p className="mt-6 flex items-start gap-3 rounded-xl border border-emerald-500/30 bg-emerald-500/10 p-4 text-sm text-emerald-700 dark:text-emerald-400">
+      <BadgePercent className="mt-0.5 size-4 shrink-0" aria-hidden="true" />
+      <span>
+        Referral code <strong className="font-mono">{referral.code}</strong> applied: {formatPrice(referral.discount)} off. If you
+        continue, you&apos;ll pay {formatPrice(priceAfterDiscount(referral.discount))} instead of {formatPrice(pricing.price)}.
+      </span>
+    </p>
+  )
+}
+
+export default function ApplySuccessPage({ searchParams }: PageProps<"/apply/success">) {
   return (
     <div className="relative isolate px-4 py-20 sm:px-6 sm:py-28">
       <div
@@ -46,6 +65,9 @@ export default function ApplySuccessPage() {
             )
           })}
         </ol>
+        <Suspense fallback={null}>
+          <ReferralNote searchParams={searchParams} />
+        </Suspense>
       </FadeIn>
 
       <div className="mt-10 flex flex-col items-center justify-center gap-3 sm:flex-row">

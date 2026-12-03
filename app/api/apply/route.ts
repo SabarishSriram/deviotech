@@ -1,7 +1,10 @@
 import { after } from "next/server"
 
 import { getTrack } from "@/data/tracks"
+import { formatPrice } from "@/data/site"
 import { isEmailConfigured, sendApplicationReceived } from "@/lib/email"
+import { priceAfterDiscount } from "@/lib/referrals"
+import { findReferralCode } from "@/lib/referrals-server"
 import { createAdminClient } from "@/lib/supabase/admin"
 import { isSupabaseAdminConfigured } from "@/lib/supabase/env"
 import { applicationSchema } from "@/lib/validations/apply"
@@ -29,6 +32,20 @@ export async function POST(request: Request) {
   }
 
   const application = parsed.data
+
+  // An unknown code is an error on that field, so the applicant can fix or clear it.
+  const referral = application.referralCode ? await findReferralCode(application.referralCode) : null
+  if (application.referralCode && !referral) {
+    return Response.json(
+      {
+        ok: false,
+        error: "Validation failed",
+        issues: [{ path: ["referralCode"], message: "That referral code isn't valid" }],
+      },
+      { status: 400 }
+    )
+  }
+
   const { data, error } = await createAdminClient()
     .from("applications")
     .insert({
@@ -42,6 +59,8 @@ export async function POST(request: Request) {
       track: application.track,
       skill_level: application.skillLevel,
       motivation: application.motivation,
+      // Only sent with a code, so applying still works before migration 004 is run
+      ...(referral && { referral_code: referral.code, discount: referral.discount }),
     })
     .select("id")
     .single()
@@ -59,6 +78,9 @@ export async function POST(request: Request) {
           to: application.email,
           name: application.fullName,
           trackName: getTrack(application.track)?.name ?? application.track,
+          referral: referral
+            ? { code: referral.code, price: formatPrice(priceAfterDiscount(referral.discount)), discount: formatPrice(referral.discount) }
+            : undefined,
         })
       } catch (error) {
         console.error("[api/apply] confirmation email failed", error)
@@ -66,5 +88,5 @@ export async function POST(request: Request) {
     })
   }
 
-  return Response.json({ ok: true, applicationId: data.id }, { status: 200 })
+  return Response.json({ ok: true, applicationId: data.id, referralCode: referral?.code ?? null }, { status: 200 })
 }

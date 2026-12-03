@@ -63,16 +63,34 @@ async function send(message: { to: string; subject: string; text: string; html: 
 }
 
 /** Sent right after someone applies. */
-export async function sendApplicationReceived({ to, name, trackName }: { to: string; name: string; trackName: string }) {
+export async function sendApplicationReceived({
+  to,
+  name,
+  trackName,
+  referral,
+}: {
+  to: string
+  name: string
+  trackName: string
+  /** Set when they applied with a referral code; amounts are formatted, e.g. "₹450" */
+  referral?: { code: string; price: string; discount: string }
+}) {
   const first = name.split(" ")[0]
+  const referralText = referral
+    ? `\n\nYour referral code ${referral.code} takes ${referral.discount} off, so if you continue you'll pay ${referral.price}.`
+    : ""
+  const referralHtml = referral
+    ? `<p>Your referral code <strong>${escapeHtml(referral.code)}</strong> takes ${escapeHtml(referral.discount)} off, so if you continue you'll pay <strong>${escapeHtml(referral.price)}</strong>.</p>`
+    : ""
   await send({
     to,
     subject: `We got your application, ${first}`,
-    text: `Hi ${first},\n\nThanks for applying to the ${trackName} track at ${site.name}. Applying is free.\n\nNext, we'll message you on WhatsApp to schedule your free 1:1 session with a mentor. After it, you decide whether to continue.\n\n— ${site.name}`,
+    text: `Hi ${first},\n\nThanks for applying to the ${trackName} track at ${site.name}. Applying is free.\n\nNext, we'll message you on WhatsApp to schedule your free 1:1 session with a mentor. After it, you decide whether to continue.${referralText}\n\n— ${site.name}`,
     html: layout(
       `We got your application, ${escapeHtml(first)}`,
       `<p style="margin:0">Thanks for applying to the <strong>${escapeHtml(trackName)}</strong> track. Applying is free.</p>
        <p>Next, we'll message you on WhatsApp to schedule your <strong>free 1:1 session</strong> with a mentor. After it, you decide whether to continue.</p>
+       ${referralHtml}
        <p style="margin-bottom:0">— ${site.name}</p>`
     ),
   })

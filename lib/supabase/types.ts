@@ -43,6 +43,21 @@ export type ApplicationRow = {
   status: ApplicationStatus
   project: string | null
   user_id: string | null
+  /** Referral code used when applying (migration 004), or null */
+  referral_code?: string | null
+  /** Rupees off the price, fixed when they applied (migration 004) */
+  discount?: number
+}
+
+/** A row of the `referral_codes` table — see supabase/migrations/004_referrals.sql. */
+export type ReferralCodeRow = {
+  id: string
+  created_at: string
+  code: string
+  owner_name: string
+  note: string | null
+  discount: number
+  reward: number
 }
 
 /** Statuses that unlock the project docs in the student portal. */

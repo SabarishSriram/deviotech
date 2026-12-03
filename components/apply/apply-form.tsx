@@ -15,7 +15,8 @@ import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@
 import { Textarea } from "@/components/ui/textarea"
 import { applyPage } from "@/data/site"
 import { trackShortName, tracks, type TrackSlug } from "@/data/tracks"
-import { submitApplication } from "@/lib/applications"
+import { ReferralCodeField } from "@/components/apply/referral-code-field"
+import { ApplicationFieldError, submitApplication } from "@/lib/applications"
 import { trackColorStyle, trackIcons } from "@/lib/track-icons"
 import { cn } from "@/lib/utils"
 import { applicationSchema, type ApplicationInput } from "@/lib/validations/apply"
@@ -35,7 +36,7 @@ function Group({ number, title, children }: { number: string; title: string; chi
   )
 }
 
-export function ApplyForm({ initialTrack }: { initialTrack?: TrackSlug }) {
+export function ApplyForm({ initialTrack, initialReferralCode }: { initialTrack?: TrackSlug; initialReferralCode?: string }) {
   const router = useRouter()
 
   const form = useForm<ApplicationInput>({
@@ -50,6 +51,7 @@ export function ApplyForm({ initialTrack }: { initialTrack?: TrackSlug }) {
       linkedin: "",
       track: initialTrack,
       motivation: "",
+      referralCode: initialReferralCode ?? "",
       agreeToTerms: false,
     },
   })
@@ -60,11 +62,17 @@ export function ApplyForm({ initialTrack }: { initialTrack?: TrackSlug }) {
   async function onSubmit(values: ApplicationInput) {
     try {
       // Applying is free — payment happens later, after the 1:1 session (see lib/payment.ts)
-      await submitApplication(values)
+      const { referralCode } = await submitApplication(values)
 
       toast.success(applyPage.successToast)
-      router.push("/apply/success")
+      router.push(referralCode ? `/apply/success?ref=${encodeURIComponent(referralCode)}` : "/apply/success")
     } catch (error) {
+      if (error instanceof ApplicationFieldError) {
+        // Keep everything they typed; just point at the field to fix.
+        form.reset(values, { keepValues: true })
+        form.setError(error.field, { message: error.message }, { shouldFocus: true })
+        return
+      }
       console.error(error)
       toast.error(applyPage.errorToast)
       // Re-enable the form so the user can retry
@@ -323,6 +331,10 @@ export function ApplyForm({ initialTrack }: { initialTrack?: TrackSlug }) {
               </FormItem>
             )}
           />
+        </Group>
+
+        <Group number="04" title="Referral">
+          <ReferralCodeField control={form.control} />
         </Group>
 
         <div className="space-y-5 border-t pt-7">

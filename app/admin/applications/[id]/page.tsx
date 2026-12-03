@@ -10,9 +10,11 @@ import { CreateLogin } from "@/components/admin/create-login"
 import { ProjectSelect } from "@/components/admin/project-select"
 import { StatusSelect } from "@/components/admin/status-select"
 import { initials, statusTone } from "@/components/admin/status-tone"
+import { formatPrice } from "@/data/site"
 import { getTrack } from "@/data/tracks"
 import { requireAdmin } from "@/lib/admin-session"
 import { summarizeProgress, type ProgressRow } from "@/lib/progress-summary"
+import { priceAfterDiscount } from "@/lib/referrals"
 import { createAdminClient } from "@/lib/supabase/admin"
 import { hasPaid, statusLabels, type ApplicationRow } from "@/lib/supabase/types"
 import { trackColorStyle, trackIcons } from "@/lib/track-icons"
@@ -86,6 +88,23 @@ async function ApplicationDetail({ params }: Pick<PageProps<"/admin/applications
         </a>
       ) : (
         "—"
+      ),
+    },
+    {
+      label: "Price",
+      value: a.referral_code ? (
+        <>
+          {formatPrice(priceAfterDiscount(a.discount ?? 0))}{" "}
+          <span className="text-muted-foreground">
+            ({formatPrice(a.discount ?? 0)} off with{" "}
+            <Link href={`/admin/referrals/${encodeURIComponent(a.referral_code)}`} className="font-mono hover:underline">
+              {a.referral_code}
+            </Link>
+            )
+          </span>
+        </>
+      ) : (
+        formatPrice(priceAfterDiscount(a.discount ?? 0))
       ),
     },
     { label: "Applied", value: dateFormat.format(new Date(a.created_at)) },

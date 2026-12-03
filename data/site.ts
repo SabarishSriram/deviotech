@@ -35,6 +35,8 @@ export const program = {
 export const pricing = {
   currency: "₹",
   price: 499,
+  /** Pre-filled discount (₹) when creating a referral code in admin; each code can change it. */
+  defaultReferralDiscount: 49,
   payAfter: "Apply free. You only pay after your 1:1 session — if you want to continue.",
 } as const
 

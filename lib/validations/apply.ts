@@ -1,6 +1,7 @@
 import { z } from "zod"
 
 import { TRACK_SLUGS } from "@/data/tracks"
+import { isReferralCodeFormat, normalizeReferralCode } from "@/lib/referrals"
 
 /** Shared by the /apply form (client) and the /api/apply route (server). */
 export const applicationSchema = z.object({
@@ -30,6 +31,12 @@ export const applicationSchema = z.object({
     .trim()
     .min(30, "Tell us a bit more — at least 30 characters")
     .max(1000, "Keep it under 1000 characters"),
+  // Optional. The format is checked here; whether the code exists is checked by the server.
+  referralCode: z
+    .string()
+    .trim()
+    .refine((value) => value === "" || isReferralCodeFormat(normalizeReferralCode(value)), "That referral code isn't valid")
+    .optional(),
   agreeToTerms: z.boolean().refine((value) => value, "You need to accept the terms to continue"),
 })
 

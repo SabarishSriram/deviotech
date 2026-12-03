@@ -280,7 +280,7 @@ export function LockedDoc({ reason }: { reason: "unpaid" | "no-project" }) {
       </h1>
       <p className="mt-2 max-w-sm text-muted-foreground">
         {reason === "unpaid"
-          ? "Your project's Start here page and week-by-week build plan open once your payment is confirmed after your 1:1 session."
+          ? "This page opens once you've joined: after your 1:1 session, your payment and your project being assigned. For now, start with Getting started."
           : "Your mentor assigns your project after your 1:1. These docs appear here as soon as they do."}
       </p>
     </div>

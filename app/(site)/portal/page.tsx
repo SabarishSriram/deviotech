@@ -9,7 +9,7 @@ import { studentLogout } from "@/app/(site)/portal/actions"
 import { PasswordForm } from "@/components/portal/password-form"
 import { Button } from "@/components/ui/button"
 import { Widget } from "@/components/widgets/widget"
-import { docTitle, pagesFor } from "@/data/docs"
+import { docTitle, isOpenBeforeJoining, pagesFor } from "@/data/docs"
 import { site } from "@/data/site"
 import { getTrack } from "@/data/tracks"
 import { isSupabaseConfigured } from "@/lib/supabase/env"
@@ -270,12 +270,12 @@ function DocsCard({ application }: { application: ApplicationRow }) {
       <div className="flex flex-wrap items-baseline justify-between gap-2">
         <h2 className="label-mono text-muted-foreground">Your docs</h2>
         <p className="text-xs text-muted-foreground">
-          {unlocked ? "Everything is unlocked" : "Project docs unlock after payment and project assignment"}
+          {unlocked ? "Everything is unlocked" : "Start with Getting started. The rest unlocks after payment and project assignment"}
         </p>
       </div>
       <ul className="mt-4 grid gap-2 sm:grid-cols-2 lg:grid-cols-4">
         {pagesFor(unlocked ? application.project : null).map((page) => {
-          const locked = page.locked && !unlocked
+          const locked = !isOpenBeforeJoining(page) && !unlocked
           return (
             <li key={page.id}>
               <Link

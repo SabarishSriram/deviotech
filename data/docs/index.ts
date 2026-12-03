@@ -37,9 +37,9 @@ export function isTrackProject(track: string, projectSlug: string) {
   return Boolean(getTrack(track)?.projects.some((p) => p.slug === projectSlug))
 }
 
-/* The docs a student can open. Everything outside "Your project" is open to
-   any logged-in student; project docs unlock once they've paid and a project
-   is assigned. */
+/* The docs a student can open. Only "Getting started" is open before paying
+   (see isOpenBeforeJoining); everything else unlocks once they've paid and a
+   project is assigned. `locked` marks the project's own pages. */
 export const DOC_PAGES = [
   { id: "welcome", title: "Welcome", group: "Getting started", locked: false },
   { id: "setup", title: "1. Setup", group: "Getting started", locked: false },
@@ -63,6 +63,15 @@ export const DOC_PAGES = [
 ] as const
 
 export type DocId = (typeof DOC_PAGES)[number]["id"]
+
+/**
+ * Pages any logged-in applicant can read: Welcome, Setup, How we work and
+ * Environment & secrets. Everything else waits until they're building
+ * (paid, with a project assigned), so new applicants aren't overwhelmed.
+ */
+export function isOpenBeforeJoining(page: { group: string }) {
+  return page.group === "Getting started"
+}
 
 /** Pages that were merged into "Start here" or split into weeks — old links still land somewhere useful. */
 export const LEGACY_DOCS: Record<string, DocId> = { prd: "overview", flows: "overview", architecture: "overview", milestones: "week-1" }

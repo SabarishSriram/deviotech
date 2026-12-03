@@ -89,8 +89,8 @@ const timeline: Screen = () => {
 
 const groups: { title: string; mark: number; items: string[]; locked?: boolean; active?: string }[] = [
   { title: "Getting started", mark: 1, items: ["Welcome", "1. Setup", "2. How we work", "3. Environment & secrets"], active: "Welcome" },
-  { title: "Building", mark: 2, items: ["Coding standards", "Testing", "Deployment", "Troubleshooting", "Resources"] },
-  { title: "Reviews", mark: 3, items: ["Review rubric", "Submission checklist"] },
+  { title: "Building", mark: 2, items: ["Coding standards", "Testing", "Deployment", "Troubleshooting", "Resources"], locked: true },
+  { title: "Reviews", mark: 3, items: ["Review rubric", "Submission checklist"], locked: true },
   { title: "Your project", mark: 4, items: ["Start here", "Week 1", "Week 2", "Week 3"], locked: true },
 ]
 

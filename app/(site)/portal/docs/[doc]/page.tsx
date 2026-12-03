@@ -7,7 +7,7 @@ import { Suspense } from "react"
 
 import { DocBody, LockedDoc, type DocProgress } from "@/components/docs/doc-views"
 import { DocsLayout } from "@/components/docs/docs-layout"
-import { DOC_PAGES, docTitle, isDocId, LEGACY_DOCS, pagesFor } from "@/data/docs"
+import { DOC_PAGES, docTitle, isDocId, isOpenBeforeJoining, LEGACY_DOCS, pagesFor } from "@/data/docs"
 import { getTrack } from "@/data/tracks"
 import { isSupabaseConfigured } from "@/lib/supabase/env"
 import { createClient } from "@/lib/supabase/server"
@@ -74,7 +74,7 @@ async function PortalDoc({ params }: Pick<PageProps<"/portal/docs/[doc]">, "para
     title: docTitle(p, track.slug),
     group: p.group === "Your project" && projectName ? projectName : p.group,
     active: p.id === doc,
-    locked: p.locked && !unlocked,
+    locked: !isOpenBeforeJoining(p) && !unlocked,
   }))
 
   return (
@@ -98,8 +98,9 @@ async function PortalDoc({ params }: Pick<PageProps<"/portal/docs/[doc]">, "para
         </div>
       }
     >
-      {page.locked && !paid ? (
-        <LockedDoc reason="unpaid" />
+      {/* Checked here too, not just hidden in the sidebar, so typing the URL doesn't get around it. */}
+      {!isOpenBeforeJoining(page) && !unlocked ? (
+        <LockedDoc reason={paid ? "no-project" : "unpaid"} />
       ) : (
         <DocBody doc={doc} track={track} projectSlug={paid ? application.project : null} progress={progress} hrefFor={(d) => `/portal/docs/${d}`} />
       )}

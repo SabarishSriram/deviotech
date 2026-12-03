@@ -10,8 +10,8 @@ Launch checklist, from a full review of the site on 2026-11-13. Do the **Before 
 - [x] **`devvytech.in` is the main domain**, and canonical URLs and the sitemap use it.
 - [x] **Redirect `www` to `devvytech.in`.** Done (301).
 - [x] **Set `NEXT_PUBLIC_SITE_URL=https://devvytech.in`** in Vercel → Project → Settings → Environment Variables (Production), then redeploy.
-- [ ] **Email on the domain — urgent.** The contact address is still `hello@deviotech.in` (in `data/site.ts`), but `deviotech.in` has no DNS at all (checked 2026-12-02), so every email to it bounces. That address is the footer's Contact link and the privacy policy's "email us to delete your data". Set up email on `devvytech.in` (Zoho Mail free or Google Workspace), change `contactEmail`, and add MX, SPF and DKIM records. GoDaddy already added a DMARC record with `p=quarantine` and there's no SPF yet, so if `MAIL_FROM` is an `@devvytech.in` address, application and login emails will go to spam until SPF and DKIM are set up.
-- [ ] **Send yourself a test application** on the live site: check the "We got your application" email arrives, then send yourself the portal login from admin and log in.
+- [ ] **Email on the domain — urgent.** The contact address is still `hello@deviotech.in` (in `data/site.ts`), but `deviotech.in` has no DNS at all (checked 2026-12-02), so every email to it bounces. That address is the footer's Contact link and the privacy policy's "email us to delete your data". Set up email on `devvytech.in` (Zoho Mail free or Google Workspace), change `contactEmail`, and add MX, SPF and DKIM records. GoDaddy already added a DMARC record with `p=quarantine` and there's no SPF yet, so if `MAIL_FROM` is an `@devvytech.in` address, application and login emails will go to spam until SPF and DKIM are set up. Then fill in `SMTP_USER`, `SMTP_PASS` and `MAIL_FROM` in Vercel (they're empty on the laptop too): since 2026-12-04 the portal login is created and emailed automatically on apply, but **only when SMTP is configured**, so until then no applicant gets any email or login.
+- [ ] **Send yourself a test application** on the live site (after email is set up): check the one "We got your application" email arrives with your login, that it isn't in spam, and that you can log in, set a password, and see only the 4 Getting started docs unlocked. Then delete the test application and its user in Supabase.
 
 ### Be honest in what you claim
 - [ ] **"250+ students enrolled"** shows on the home page and the Apply page (`hero.stats` and the apply page in `data/site.ts`). Use your real number, or replace it with something true (for example "9 tracks"). Misleading claims in ads can break advertising rules (ASCI) and consumer law.
@@ -36,13 +36,15 @@ Launch checklist, from a full review of the site on 2026-11-13. Do the **Before 
 ### Your own setup
 - [ ] **Mentor email.** Put it in `mentorContact.email` in `data/site.ts`. Until then the docs say "your mentor's email address (it's in the welcome email we sent you)".
 - [ ] **Run the progress migration.** Paste `supabase/migrations/003_doc_progress.sql` into Supabase → SQL Editor and run it. Until then, "Mark as done" ticks only save in the student's browser.
-- [ ] **Run the referrals migration.** Paste `supabase/migrations/004_referrals.sql` into Supabase → SQL Editor and run it, **before** deploying the referral code feature. Until then, every referral code shows as "not valid" and the admin Referrals tab asks you to run it.
+- [ ] **Run the referrals migration.** Paste `supabase/migrations/004_referrals.sql` into Supabase → SQL Editor and run it. The referral feature is already live (2026-12-04); until the migration runs, every referral code shows as "not valid" and the admin Referrals tab asks you to run it.
+- [ ] **Upgrade Next.js (security).** `next build` warns that 16.4.3 has a known security vulnerability. Run `next upgrade --agent=security` (ideally on a branch), build, and check the site.
+- [ ] **Portal still says WhatsApp.** The "New" and "Contacted" next-step messages in `app/(site)/portal/page.tsx` say we'll message on WhatsApp; you book the 1:1 by phone call. The apply form's phone field is also labelled "Phone (WhatsApp)".
 - [ ] **Change the admin password** — on your laptop and on the host. The current one is weak.
 
 ## Strongly recommended for launch
 
 - [ ] **Analytics.** There's none, so you can't tell which ads or posts bring applications. Add privacy-friendly analytics (Vercel Analytics, Plausible or Umami — or GA4), and track two events: "Apply clicked" and "Application submitted". If you'll run Meta or Google ads, add their pixel too (with a cookie notice).
-- [ ] **Spam protection on the apply form.** Nothing stops bots or repeat submissions (`app/api/apply/route.ts`). Add a hidden honeypot field, Cloudflare Turnstile, and refuse a second application from the same email within a day.
+- [ ] **Spam protection on the apply form — more important now.** Nothing stops bots or repeat submissions (`app/api/apply/route.ts`), and every submission now creates a portal user and sends an email. Add a hidden honeypot field, Cloudflare Turnstile, and refuse a second application from the same email within a day.
 - [ ] **Who's behind it.** There's no About page and no mentor profiles. Students paying ₹499 want to know who'll review their code: names, photos, LinkedIn links, experience.
 - [ ] **Social proof.** No testimonials or student projects yet. After your first batch, add 3–5 short testimonials and links to finished projects.
 - [ ] **WhatsApp.** Students in India expect it. A "Chat on WhatsApp" link on the apply page and footer gets questions answered before they bounce.

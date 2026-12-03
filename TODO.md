@@ -7,9 +7,10 @@ Launch checklist, from a full review of the site on 2026-11-13. Do the **Before 
 ### Get it online
 - [x] **Hosting.** Live on Vercel.
 - [x] **Domain.** `devvytech.in` bought and connected. The site's address in the code now defaults to `https://devvytech.in`.
-- [ ] **Make `devvytech.in` the main domain in Vercel.** Today `devvytech.in` redirects to `www.devvytech.in`. In Vercel → Project → Settings → Domains, make `devvytech.in` the primary domain and redirect `www` to it, so it matches the canonical URLs.
-- [ ] **Set `NEXT_PUBLIC_SITE_URL=https://devvytech.in`** in Vercel → Project → Settings → Environment Variables (Production), then redeploy.
-- [ ] **Email on the domain.** The contact address is still `hello@deviotech.in` (in `data/site.ts`), and `devvytech.in` has no MX records yet. Set up email on `devvytech.in` (Zoho Mail free or Google Workspace), change `contactEmail`, and add SPF, DKIM and DMARC records so application and login emails don't land in spam.
+- [x] **`devvytech.in` is the main domain**, and canonical URLs and the sitemap use it.
+- [x] **Redirect `www` to `devvytech.in`.** Done (301).
+- [x] **Set `NEXT_PUBLIC_SITE_URL=https://devvytech.in`** in Vercel → Project → Settings → Environment Variables (Production), then redeploy.
+- [ ] **Email on the domain — urgent.** The contact address is still `hello@deviotech.in` (in `data/site.ts`), but `deviotech.in` has no DNS at all (checked 2026-12-02), so every email to it bounces. That address is the footer's Contact link and the privacy policy's "email us to delete your data". Set up email on `devvytech.in` (Zoho Mail free or Google Workspace), change `contactEmail`, and add MX, SPF and DKIM records. GoDaddy already added a DMARC record with `p=quarantine` and there's no SPF yet, so if `MAIL_FROM` is an `@devvytech.in` address, application and login emails will go to spam until SPF and DKIM are set up.
 - [ ] **Send yourself a test application** on the live site: check the "We got your application" email arrives, then send yourself the portal login from admin and log in.
 
 ### Be honest in what you claim
@@ -19,9 +20,10 @@ Launch checklist, from a full review of the site on 2026-11-13. Do the **Before 
 - [ ] **"Course" or "internship".** The site is mixed: page titles, search descriptions, share images, structured data and `public/certificate-template.svg` say "course"; the FAQ, the program terms, the program name in `data/site.ts` and the certificate picture in `components/docs/screens/welcome.tsx` say "internship". Pick one and make every place match.
 
 ### Take payments and protect yourself
-- [ ] **Payments.** There's no online payment: `lib/payment.ts` is a placeholder, and admin marks students Paid by hand. Decide: Razorpay (instructions are in `lib/payment.ts`) or a manual UPI link. Razorpay needs business KYC and the policy pages below before it activates your account.
-- [ ] **Refund and cancellation policy.** There isn't one. Say exactly when someone can get the ₹499 back (for example, before week 1 starts) and how. Razorpay requires it.
-- [ ] **Contact page with who you are.** Your business or legal name, an address, an email and a phone or WhatsApp number. Razorpay requires it, and it builds trust.
+- [x] **Payments: decided (2026-11-24).** No online checkout. Students pay ₹499 by UPI after the free 1:1 session (on the call, or by a UPI link you send), and you mark them Paid in admin. No Razorpay, so no Razorpay KYC or required pages.
+- [ ] **Payment hygiene.** Use a UPI ID in the business's name (not a personal one) if you can; check the money has actually arrived before marking someone Paid; send a short receipt (amount, date, UPI transaction ID, what they paid for). Optional code later: a "UPI transaction ID" field on the admin application page, and removing the unused Razorpay placeholder in `lib/payment.ts`.
+- [ ] **Refund and cancellation policy.** There isn't one. Say exactly when someone can get the ₹499 back (for example, before week 1 starts) and how (UPI refund to the same account, within N days). Still needed without Razorpay: it builds trust and consumer law expects it.
+- [ ] **Contact page with who you are.** Your business or legal name, an address, an email and a phone or WhatsApp number. It builds trust — people are paying you by UPI directly.
 - [ ] **Fuller terms.** `/legal/terms` is four short paragraphs. Add payments, refunds (link the policy), what happens if you cancel a batch, certificates, governing law, and an effective date. The code itself says "review before going live" — have someone check it.
 - [ ] **Fuller privacy policy.** Add who processes data for you (Supabase for the database, your email provider), how long you keep applications, how to delete your data, and a date.
 - [ ] **Footer on every public page.** Privacy, Terms and Contact only appear on the home page (`app/(site)/page.tsx`). Someone arriving from an ad on a track page can't find them. Move `SiteFooter` into `app/(site)/layout.tsx`.
@@ -34,6 +36,7 @@ Launch checklist, from a full review of the site on 2026-11-13. Do the **Before 
 ### Your own setup
 - [ ] **Mentor email.** Put it in `mentorContact.email` in `data/site.ts`. Until then the docs say "your mentor's email address (it's in the welcome email we sent you)".
 - [ ] **Run the progress migration.** Paste `supabase/migrations/003_doc_progress.sql` into Supabase → SQL Editor and run it. Until then, "Mark as done" ticks only save in the student's browser.
+- [ ] **Run the referrals migration.** Paste `supabase/migrations/004_referrals.sql` into Supabase → SQL Editor and run it, **before** deploying the referral code feature. Until then, every referral code shows as "not valid" and the admin Referrals tab asks you to run it.
 - [ ] **Change the admin password** — on your laptop and on the host. The current one is weak.
 
 ## Strongly recommended for launch
@@ -47,14 +50,17 @@ Launch checklist, from a full review of the site on 2026-11-13. Do the **Before 
 
 ## SEO (after the domain is live)
 
-- [ ] **Google Search Console.** Add the site, verify it with `NEXT_PUBLIC_GOOGLE_SITE_VERIFICATION`, and submit `/sitemap.xml`.
+- [x] **Google Search Console.** Verified, sitemap submitted (2026-11-24). Next: request indexing for the home and main track pages in URL inspection, and check the Pages report in a few days.
 - [ ] **Bing Webmaster Tools.** Import from Search Console.
 - [ ] **Content and links.** Guides that answer what students search for ("how to build a full-stack project for your resume", "best projects for CSE students"), a student-projects showcase, college placement pages, your LinkedIn page, and students sharing their certificates.
 
-## Performance (later)
+## Performance and polish (later)
 
-- [ ] **Home page is heavy.** About 2,100 DOM elements; the tracks section has about 220 inline SVGs. Lighthouse mobile performance is 87. Ideas: an SVG sprite for the tech logos, or fewer logos per card.
-- [ ] **Unused JavaScript.** About 150 KB unused on first load (mostly framer-motion). Ideas: lazy-load sections below the fold, or CSS animations where it's only a fade.
+Measured on the live site (2026-11-24): desktop loads in 0.4–0.5 s on every page. On Google's slow-phone test, track pages take 1.4 s (score 100), Apply 2.0 s (99), and the home page 3.0 s (94) — just over Google's 2.5 s "good" line.
+
+- [ ] **Home page speed on phones (3.0 s → about 2–2.5 s).** About 2,200 DOM elements, mostly ~220 inline tech-logo SVGs on the track cards; draw each logo once (an SVG sprite with `<use href>`) or show fewer per card. Also ~150 KB of JavaScript loads up front (mostly framer-motion) for sections far down the page; lazy-load those, or use CSS for simple fades.
+- [ ] **`/favicon.ico` returns 404.** Browsers use `icon.svg`, but some services and older browsers still ask for `favicon.ico`. Add `app/favicon.ico` (or a rewrite to the icon).
+- [ ] **Security headers.** Add `X-Frame-Options` (or a `frame-ancestors` CSP), `X-Content-Type-Options: nosniff` and `Referrer-Policy` in `next.config.ts` `headers()`. Doesn't affect ranking; standard good practice.
 
 ## Done in the 2026-11-13 review
 

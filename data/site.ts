@@ -10,7 +10,7 @@ export const site = {
   tagline: "Real projects. Real reviews. A certificate that means something.",
   description:
     "A project-based virtual internship where you build real-world projects, use AI tools the way real teams do, get mentor reviews, and earn a verifiable certificate.",
-  contactEmail: "hello@deviotech.in",
+  contactEmail: "hello@devvytech.in",
   copyright: "© 2026 Devvy Tech",
 } as const
 

@@ -5,6 +5,7 @@ import { formatPrice } from "@/data/site"
 import { isEmailConfigured, sendApplicationReceived } from "@/lib/email"
 import { priceAfterDiscount } from "@/lib/referrals"
 import { findReferralCode } from "@/lib/referrals-server"
+import { provisionStudentLogin } from "@/lib/student-login"
 import { createAdminClient } from "@/lib/supabase/admin"
 import { isSupabaseAdminConfigured } from "@/lib/supabase/env"
 import { applicationSchema } from "@/lib/validations/apply"
@@ -58,7 +59,8 @@ export async function POST(request: Request) {
       linkedin: application.linkedin || null,
       track: application.track,
       skill_level: application.skillLevel,
-      motivation: application.motivation,
+      // The form no longer asks this; the column is still required in the database.
+      motivation: "",
       // Only sent with a code, so applying still works before migration 004 is run
       ...(referral && { referral_code: referral.code, discount: referral.discount }),
     })
@@ -71,13 +73,22 @@ export async function POST(request: Request) {
   }
 
   if (isEmailConfigured()) {
-    // Don't make the applicant wait on SMTP — send once the response is out.
+    // Don't make the applicant wait on Supabase and SMTP: run once the response is out.
+    // Only when email works, because a login nobody receives is no use.
     after(async () => {
+      // Create their portal login. Someone applying again keeps their existing password.
+      const login = await provisionStudentLogin(data.id, { resetExisting: false }).catch((error: unknown) => ({
+        ok: false as const,
+        error: error instanceof Error ? error.message : String(error),
+      }))
+      if (!login.ok) console.error("[api/apply] automatic login failed; send it from admin", login.error)
+
       try {
         await sendApplicationReceived({
           to: application.email,
           name: application.fullName,
           trackName: getTrack(application.track)?.name ?? application.track,
+          login: login.ok ? (login.password ? { password: login.password } : "existing") : undefined,
           referral: referral
             ? { code: referral.code, price: formatPrice(priceAfterDiscount(referral.discount)), discount: formatPrice(referral.discount) }
             : undefined,

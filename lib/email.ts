@@ -62,34 +62,69 @@ async function send(message: { to: string; subject: string; text: string; html: 
   })
 }
 
-/** Sent right after someone applies. */
+/** The login block shared by the welcome email and the admin "send login" email. */
+function credentialsHtml(email: string, password: string) {
+  return `<table role="presentation" cellpadding="0" cellspacing="0" style="margin:16px 0;width:100%;background:#f4f4f5;border-radius:12px">
+         <tr><td style="padding:14px 16px;font-size:14px">
+           <div style="color:#71717a;font-size:12px">Email</div>
+           <div style="font-family:monospace">${escapeHtml(email)}</div>
+           <div style="color:#71717a;font-size:12px;margin-top:10px">Password</div>
+           <div style="font-family:monospace;font-size:16px;color:#18181b">${escapeHtml(password)}</div>
+         </td></tr>
+       </table>`
+}
+
+/**
+ * Sent right after someone applies. Includes their portal login when one was just
+ * created; someone who already had a login is told to use their existing password.
+ */
 export async function sendApplicationReceived({
   to,
   name,
   trackName,
+  login,
   referral,
 }: {
   to: string
   name: string
   trackName: string
+  /** The new temporary password, "existing" if they already have a login, or omitted if none was made */
+  login?: { password: string } | "existing"
   /** Set when they applied with a referral code; amounts are formatted, e.g. "₹450" */
   referral?: { code: string; price: string; discount: string }
 }) {
   const first = name.split(" ")[0]
+  const loginUrl = `${site.url}/portal/login`
+
   const referralText = referral
     ? `\n\nYour referral code ${referral.code} takes ${referral.discount} off, so if you continue you'll pay ${referral.price}.`
     : ""
   const referralHtml = referral
     ? `<p>Your referral code <strong>${escapeHtml(referral.code)}</strong> takes ${escapeHtml(referral.discount)} off, so if you continue you'll pay <strong>${escapeHtml(referral.price)}</strong>.</p>`
     : ""
+
+  let loginText = ""
+  let loginHtml = ""
+  if (login === "existing") {
+    loginText = `\n\nYou already have a student portal login. Log in at ${loginUrl} with your existing password.`
+    loginHtml = `<p>You already have a student portal login. <a href="${loginUrl}" style="color:#d11a22">Log in</a> with your existing password.</p>`
+  } else if (login) {
+    loginText = `\n\nYour student portal login:\nEmail: ${to}\nPassword: ${login.password}\n\nLog in at ${loginUrl}. You'll be asked to choose your own password the first time.`
+    loginHtml = `<p style="margin-bottom:0">Your student portal login:</p>
+       ${credentialsHtml(to, login.password)}
+       <a href="${loginUrl}" style="display:inline-block;background:#d11a22;color:#fff;text-decoration:none;padding:10px 20px;border-radius:999px;font-weight:600">Log in to your portal</a>
+       <p style="margin:12px 0 0;font-size:13px;color:#71717a">You'll be asked to choose your own password the first time.</p>`
+  }
+
   await send({
     to,
     subject: `We got your application, ${first}`,
-    text: `Hi ${first},\n\nThanks for applying to the ${trackName} track at ${site.name}. Applying is free.\n\nNext, we'll message you on WhatsApp to schedule your free 1:1 session with a mentor. After it, you decide whether to continue.${referralText}\n\n— ${site.name}`,
+    text: `Hi ${first},\n\nThanks for applying to the ${trackName} track at ${site.name}. Applying is free.${loginText}\n\nNext, we'll call you to fix a time for your free 1:1 session with a mentor. After it, you decide whether to continue.${referralText}\n\n— ${site.name}`,
     html: layout(
       `We got your application, ${escapeHtml(first)}`,
       `<p style="margin:0">Thanks for applying to the <strong>${escapeHtml(trackName)}</strong> track. Applying is free.</p>
-       <p>Next, we'll message you on WhatsApp to schedule your <strong>free 1:1 session</strong> with a mentor. After it, you decide whether to continue.</p>
+       ${loginHtml}
+       <p>Next, we'll <strong>call you</strong> to fix a time for your <strong>free 1:1 session</strong> with a mentor. After it, you decide whether to continue.</p>
        ${referralHtml}
        <p style="margin-bottom:0">— ${site.name}</p>`
     ),
@@ -107,14 +142,7 @@ export async function sendPortalCredentials({ to, name, password }: { to: string
     html: layout(
       "Your student portal is ready",
       `<p style="margin:0">Hi ${escapeHtml(first)}, here's your login:</p>
-       <table role="presentation" cellpadding="0" cellspacing="0" style="margin:16px 0;width:100%;background:#f4f4f5;border-radius:12px">
-         <tr><td style="padding:14px 16px;font-size:14px">
-           <div style="color:#71717a;font-size:12px">Email</div>
-           <div style="font-family:monospace">${escapeHtml(to)}</div>
-           <div style="color:#71717a;font-size:12px;margin-top:10px">Password</div>
-           <div style="font-family:monospace;font-size:16px;color:#18181b">${escapeHtml(password)}</div>
-         </td></tr>
-       </table>
+       ${credentialsHtml(to, password)}
        <a href="${loginUrl}" style="display:inline-block;background:#d11a22;color:#fff;text-decoration:none;padding:10px 20px;border-radius:999px;font-weight:600">Log in to your portal</a>
        <p style="margin:16px 0 0;font-size:13px;color:#71717a">Change your password from the Account section after you log in.</p>`
     ),

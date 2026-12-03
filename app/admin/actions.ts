@@ -1,6 +1,5 @@
 "use server"
 
-import { randomBytes } from "node:crypto"
 import { revalidatePath } from "next/cache"
 import { redirect } from "next/navigation"
 
@@ -9,6 +8,7 @@ import { isTrackProject } from "@/data/docs"
 import { isEmailConfigured, sendPortalCredentials } from "@/lib/email"
 import { createAdminClient } from "@/lib/supabase/admin"
 import { isApplicationStatus } from "@/lib/supabase/types"
+import { provisionStudentLogin } from "@/lib/student-login"
 
 export type AdminLoginState = { error: string } | { redirectTo: string } | undefined
 
@@ -65,71 +65,31 @@ export type StudentLoginState =
   | { error: string }
   | undefined
 
-/** Readable, random temporary password, e.g. "devvy-k3Fp9xQ2wZ". */
-function temporaryPassword() {
-  return `devvy-${randomBytes(8).toString("base64url").slice(0, 10)}`
-}
-
 /**
  * Creates (or resets) the student's portal login for an application, emails
  * the credentials when SMTP is configured, and returns them once as a fallback.
+ * New applicants get one automatically when they apply (see /api/apply); this
+ * is for resending or resetting by hand.
  */
 export async function createStudentLogin(_: StudentLoginState, formData: FormData): Promise<StudentLoginState> {
   await requireAdmin()
   const id = String(formData.get("id") ?? "")
+
+  const login = await provisionStudentLogin(id, { resetExisting: true })
+  if (!login.ok) return { error: login.error }
+  // resetExisting always sets a new password.
+  const password = login.password!
+
   const supabase = createAdminClient()
-
-  const { data: application } = await supabase
-    .from("applications")
-    .select("id, email, full_name, status, user_id")
-    .eq("id", id)
-    .single()
-  if (!application) return { error: "Application not found." }
-
-  const password = temporaryPassword()
-  let userId: string | null = application.user_id
-
-  // Someone who applied twice already has a login from their other application.
-  if (!userId) {
-    const { data: sibling } = await supabase
-      .from("applications")
-      .select("user_id")
-      .ilike("email", application.email)
-      .not("user_id", "is", null)
-      .limit(1)
-      .maybeSingle()
-    userId = sibling?.user_id ?? null
-  }
-
-  if (userId) {
-    // The emailed password is temporary: the student must replace it on next login.
-    const { error } = await supabase.auth.admin.updateUserById(userId, {
-      password,
-      app_metadata: { must_change_password: true },
-    })
-    if (error) return { error: error.message }
-  } else {
-    const { data, error } = await supabase.auth.admin.createUser({
-      email: application.email,
-      password,
-      email_confirm: true,
-      user_metadata: { full_name: application.full_name },
-      app_metadata: { must_change_password: true },
-    })
-    if (error) return { error: error.message }
-    userId = data.user.id
-  }
-
-  await supabase
-    .from("applications")
-    .update({ user_id: userId, status: application.status === "new" ? "contacted" : application.status })
-    .eq("id", id)
+  const { data: application } = await supabase.from("applications").select("status").eq("id", id).single()
+  if (application?.status === "new") await supabase.from("applications").update({ status: "contacted" }).eq("id", id)
+  const email = login.email
 
   let emailed = false
   let emailError: string | undefined
   if (isEmailConfigured()) {
     try {
-      await sendPortalCredentials({ to: application.email, name: application.full_name, password })
+      await sendPortalCredentials({ to: email, name: login.fullName, password })
       emailed = true
     } catch (error) {
       console.error("[admin] credentials email failed", error)
@@ -138,5 +98,5 @@ export async function createStudentLogin(_: StudentLoginState, formData: FormDat
   }
 
   revalidatePath("/admin", "layout")
-  return { email: application.email, password, emailed, emailError }
+  return { email, password, emailed, emailError }
 }

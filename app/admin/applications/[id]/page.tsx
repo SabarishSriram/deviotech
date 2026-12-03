@@ -146,10 +146,13 @@ async function ApplicationDetail({ params }: Pick<PageProps<"/admin/applications
             ))}
           </dl>
 
-          <section className="rounded-xl border bg-card px-4 py-4 shadow-xs">
-            <h2 className="text-xs text-muted-foreground">Why they want to join</h2>
-            <p className="mt-1 whitespace-pre-line">{a.motivation}</p>
-          </section>
+          {/* Older applications only: the form no longer asks this. */}
+          {a.motivation && (
+            <section className="rounded-xl border bg-card px-4 py-4 shadow-xs">
+              <h2 className="text-xs text-muted-foreground">Why they want to join</h2>
+              <p className="mt-1 whitespace-pre-line">{a.motivation}</p>
+            </section>
+          )}
         </div>
 
         <aside className="space-y-4">

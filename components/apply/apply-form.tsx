@@ -4,7 +4,7 @@ import { zodResolver } from "@hookform/resolvers/zod"
 import { ArrowRight, Check, Loader2 } from "lucide-react"
 import Link from "next/link"
 import { useRouter } from "next/navigation"
-import { useForm, useWatch } from "react-hook-form"
+import { useForm } from "react-hook-form"
 import { toast } from "sonner"
 
 import { Checkbox } from "@/components/ui/checkbox"
@@ -12,7 +12,6 @@ import { Button } from "@/components/ui/button"
 import { Form, FormControl, FormDescription, FormField, FormItem, FormLabel, FormMessage } from "@/components/ui/form"
 import { Input } from "@/components/ui/input"
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select"
-import { Textarea } from "@/components/ui/textarea"
 import { applyPage } from "@/data/site"
 import { trackShortName, tracks, type TrackSlug } from "@/data/tracks"
 import { ReferralCodeField } from "@/components/apply/referral-code-field"
@@ -20,8 +19,6 @@ import { ApplicationFieldError, submitApplication } from "@/lib/applications"
 import { trackColorStyle, trackIcons } from "@/lib/track-icons"
 import { cn } from "@/lib/utils"
 import { applicationSchema, type ApplicationInput } from "@/lib/validations/apply"
-
-const MOTIVATION_MIN = 30
 
 /** Numbered group header — mirrors the step numbering used on the home page. */
 function Group({ number, title, children }: { number: string; title: string; children: React.ReactNode }) {
@@ -50,13 +47,11 @@ export function ApplyForm({ initialTrack, initialReferralCode }: { initialTrack?
       github: "",
       linkedin: "",
       track: initialTrack,
-      motivation: "",
       referralCode: initialReferralCode ?? "",
       agreeToTerms: false,
     },
   })
 
-  const motivation = useWatch({ control: form.control, name: "motivation" }) ?? ""
   const { isSubmitting, isSubmitSuccessful } = form.formState
 
   async function onSubmit(values: ApplicationInput) {
@@ -304,36 +299,7 @@ export function ApplyForm({ initialTrack, initialReferralCode }: { initialTrack?
           />
         </Group>
 
-        <Group number="03" title="Your goals">
-          <FormField
-            control={form.control}
-            name="motivation"
-            render={({ field }) => (
-              <FormItem>
-                <FormLabel>Why do you want to join?</FormLabel>
-                <FormControl>
-                  <Textarea
-                    rows={4}
-                    placeholder="What do you want to build, and what do you hope to get better at?"
-                    className="resize-y"
-                    {...field}
-                  />
-                </FormControl>
-                <FormDescription className="flex items-center justify-between font-mono text-xs">
-                  <span>Your mentor reads this before your 1:1.</span>
-                  <span className={cn(motivation.trim().length >= MOTIVATION_MIN && "text-brand-text")}>
-                    {motivation.trim().length < MOTIVATION_MIN
-                      ? `${MOTIVATION_MIN - motivation.trim().length} more to go`
-                      : `${motivation.trim().length} ✓`}
-                  </span>
-                </FormDescription>
-                <FormMessage />
-              </FormItem>
-            )}
-          />
-        </Group>
-
-        <Group number="04" title="Referral">
+        <Group number="03" title="Referral">
           <ReferralCodeField control={form.control} />
         </Group>
 

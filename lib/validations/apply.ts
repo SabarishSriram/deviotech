@@ -26,11 +26,6 @@ export const applicationSchema = z.object({
     ),
   track: z.enum(TRACK_SLUGS, { error: "Choose a track" }),
   skillLevel: z.enum(["beginner", "intermediate", "advanced"], { error: "Select your skill level" }),
-  motivation: z
-    .string()
-    .trim()
-    .min(30, "Tell us a bit more — at least 30 characters")
-    .max(1000, "Keep it under 1000 characters"),
   // Optional. The format is checked here; whether the code exists is checked by the server.
   referralCode: z
     .string()

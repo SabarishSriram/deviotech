@@ -33,6 +33,36 @@ export async function POST(request: Request) {
   }
 
   const application = parsed.data
+  const email = application.email.toLowerCase()
+  const supabase = createAdminClient()
+
+  // One application per person: refuse a new one while an earlier one is still
+  // in progress (New through Certified). Only after a rejection can they apply again.
+  const { data: existing, error: existingError } = await supabase
+    .from("applications")
+    .select("id")
+    .eq("email", email)
+    .neq("status", "rejected")
+    .limit(1)
+  if (existingError) {
+    console.error("[api/apply] duplicate check failed", existingError)
+    return Response.json({ ok: false, error: "Could not save application" }, { status: 500 })
+  }
+  if (existing.length > 0) {
+    return Response.json(
+      {
+        ok: false,
+        error: "Already applied",
+        issues: [
+          {
+            path: ["email"],
+            message: "You've already applied with this email. Log in to your student portal, or reply to your confirmation email if you need help.",
+          },
+        ],
+      },
+      { status: 409 }
+    )
+  }
 
   // An unknown code is an error on that field, so the applicant can fix or clear it.
   const referral = application.referralCode ? await findReferralCode(application.referralCode) : null
@@ -47,11 +77,11 @@ export async function POST(request: Request) {
     )
   }
 
-  const { data, error } = await createAdminClient()
+  const { data, error } = await supabase
     .from("applications")
     .insert({
       full_name: application.fullName,
-      email: application.email.toLowerCase(),
+      email,
       phone: application.phone,
       college: application.college,
       year: application.year,

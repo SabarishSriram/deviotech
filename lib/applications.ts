@@ -26,10 +26,12 @@ export async function submitApplication(data: ApplicationInput): Promise<SubmitA
   })
 
   if (!res.ok) {
-    if (res.status === 400) {
+    // 400 = a field the server rejected, 409 = already applied with this email.
+    if (res.status === 400 || res.status === 409) {
       const body = await res.json().catch(() => null)
       const issue = body?.issues?.[0]
-      if (issue?.path?.[0] === "referralCode") throw new ApplicationFieldError("referralCode", issue.message)
+      const field = issue?.path?.[0]
+      if (field === "referralCode" || field === "email") throw new ApplicationFieldError(field, issue.message)
     }
     throw new Error(`Application submit failed with status ${res.status}`)
   }

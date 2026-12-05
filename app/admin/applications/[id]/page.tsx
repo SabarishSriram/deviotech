@@ -1,4 +1,4 @@
-import { ArrowLeft, ExternalLink } from "lucide-react"
+import { ArrowLeft, ExternalLink, QrCode } from "lucide-react"
 import type { Metadata } from "next"
 import Link from "next/link"
 import { notFound } from "next/navigation"
@@ -7,9 +7,11 @@ import { Suspense } from "react"
 
 import { AdminShell } from "@/components/admin/admin-shell"
 import { CreateLogin } from "@/components/admin/create-login"
+import { PaymentRecord } from "@/components/admin/payment-record"
 import { ProjectSelect } from "@/components/admin/project-select"
 import { StatusSelect } from "@/components/admin/status-select"
 import { initials, statusTone } from "@/components/admin/status-tone"
+import { Button } from "@/components/ui/button"
 import { formatPrice } from "@/data/site"
 import { getTrack } from "@/data/tracks"
 import { requireAdmin } from "@/lib/admin-session"
@@ -159,6 +161,24 @@ async function ApplicationDetail({ params }: Pick<PageProps<"/admin/applications
           <section className="space-y-2 rounded-xl border bg-card px-4 py-4 shadow-xs">
             <h2 className="text-xs text-muted-foreground">Status</h2>
             <StatusSelect id={a.id} status={a.status} className="w-full" />
+          </section>
+          <section className="space-y-3 rounded-xl border bg-card px-4 py-4 shadow-xs">
+            <h2 className="text-xs text-muted-foreground">Payment</h2>
+            <PaymentRecord
+              applicationId={a.id}
+              expectedAmount={priceAfterDiscount(a.discount ?? 0)}
+              status={a.status}
+              paidAt={a.paid_at ?? null}
+              amountPaid={a.amount_paid ?? null}
+              upiReference={a.upi_transaction_id ?? null}
+              ready
+            />
+            <Button asChild variant="outline" size="sm" className="w-full">
+              <Link href={`/admin/payments?student=${a.id}`}>
+                <QrCode aria-hidden="true" />
+                Show payment QR
+              </Link>
+            </Button>
           </section>
           {track && (
             <section className="space-y-2 rounded-xl border bg-card px-4 py-4 shadow-xs">

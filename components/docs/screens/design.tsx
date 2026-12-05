@@ -5,6 +5,7 @@ import { Board, Browser, EmailCompose, Mark, MONO_FONT } from "@/components/docs
 import { MENTOR_EMAIL } from "@/components/docs/screens/welcome"
 import { USER } from "@/components/docs/screens/fullstack"
 import { GoodBad } from "@/components/docs/screens/workflow"
+import { mentorContact } from "@/data/site"
 import type { OS } from "@/data/docs/types"
 import { cn } from "@/lib/utils"
 
@@ -190,7 +191,7 @@ function ShareDialog({ os, access = "can view" }: { os: OS; access?: string }) {
             <p className="text-[13px] font-semibold">Share this file</p>
             <div className="mt-3 flex gap-2">
               <Mark n={2} className="flex-1">
-                <span className="block rounded-md border border-[#0d99ff] px-2 py-1.5">mentor@devvy.example</span>
+                <span className="block rounded-md border border-[#0d99ff] px-2 py-1.5">{MENTOR_EMAIL}</span>
               </Mark>
               <Mark n={3}>
                 <span className="flex items-center gap-1 rounded-md border border-[#e6e6e6] px-2 py-1.5">
@@ -406,7 +407,7 @@ const uxComment: Screen = (os) => (
         <div className="absolute top-14 left-[180px] w-[230px] rounded-xl bg-white p-3 shadow-xl">
           <div className="flex items-center justify-between">
             <p className="flex items-center gap-1.5 font-semibold">
-              <span className="flex size-5 items-center justify-center rounded-full bg-[#8250df] text-[9px] text-white">M</span> devvy-mentor
+              <span className="flex size-5 items-center justify-center rounded-full bg-[#8250df] text-[9px] text-white">D</span> {mentorContact.githubUsername}
             </p>
             <Mark n={3} badge="r" round>
               <span className="flex size-6 items-center justify-center rounded-full border border-[#e6e6e6]">

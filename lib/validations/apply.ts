@@ -10,7 +10,7 @@ export const applicationSchema = z.object({
   phone: z
     .string()
     .trim()
-    .regex(/^(\+91[\s-]?)?[6-9]\d{9}$/, "Enter a valid 10-digit WhatsApp number"),
+    .regex(/^(\+91[\s-]?)?[6-9]\d{9}$/, "Enter a valid 10-digit phone number"),
   college: z.string().trim().min(2, "Enter your college name"),
   year: z.enum(["1", "2", "3", "4", "graduate"], { error: "Select your year of study" }),
   github: z

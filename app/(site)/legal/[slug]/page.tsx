@@ -27,11 +27,12 @@ export default async function LegalPage({ params }: PageProps<"/legal/[slug]">) 
     <article className="mx-auto max-w-2xl px-4 py-16 sm:px-6 sm:py-24">
       <p className="font-mono text-xs tracking-wide text-brand-text">{"// legal"}</p>
       <h1 className="mt-4 text-4xl font-semibold tracking-tight sm:text-5xl">{page.title}</h1>
+      <p className="mt-2 font-mono text-xs text-muted-foreground">Effective date: {page.effectiveDate}</p>
       <div className="mt-12 space-y-10">
         {page.sections.map((section) => (
           <section key={section.heading}>
             <h2 className="text-lg font-semibold tracking-tight">{section.heading}</h2>
-            <p className="mt-3 leading-relaxed text-muted-foreground">{section.body}</p>
+            <p className="mt-3 leading-relaxed whitespace-pre-line text-muted-foreground">{section.body}</p>
           </section>
         ))}
       </div>

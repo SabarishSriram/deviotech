@@ -9,7 +9,7 @@ export const site = {
   url: (process.env.NEXT_PUBLIC_SITE_URL ?? "https://devvytech.in").replace(/\/$/, ""),
   tagline: "Real projects. Real reviews. A certificate that means something.",
   description:
-    "A project-based virtual internship where you build real-world projects, use AI tools the way real teams do, get mentor reviews, and earn a verifiable certificate.",
+    "A project-based coding course where you build real-world projects, use AI tools the way real teams do, get mentor reviews, and earn a verifiable certificate.",
   contactEmail: "hello@devvytech.in",
   copyright: "© 2026 Devvy Tech",
 } as const
@@ -20,14 +20,16 @@ export const site = {
  * docs tell students it's in their welcome email.
  */
 export const mentorContact = {
-  email: "",
+  email: "hello@devvytech.in",
+  /** GitHub account students invite to their repository, so it can review their pull requests. */
+  githubUsername: "devvytech",
 } as const
 
 /** "mentor@… " if set, otherwise a description students can act on. */
 export const mentorEmailText = mentorContact.email || "your mentor's email address (it's in the welcome email we sent you)"
 
 export const program = {
-  name: "Devvy Tech Project Internship Program",
+  name: "Devvy Tech Project Course",
   durationWeeks: 4,
   durationLabel: "4 weeks",
 } as const
@@ -37,6 +39,8 @@ export const pricing = {
   price: 499,
   /** Pre-filled discount (₹) when creating a referral code in admin; each code can change it. */
   defaultReferralDiscount: 49,
+  /** Default UPI ID (VPA) used to generate payment QR codes in admin. Can also be set via NEXT_PUBLIC_UPI_ID. */
+  upiId: "vbsabarishsriram-2@okaxis",
   payAfter: "Apply free. You only pay after your 1:1 session — if you want to continue.",
 } as const
 
@@ -193,8 +197,8 @@ export const faq = {
       a: `Yes. Applying is free and takes about five minutes. After a free 1:1 session with a mentor, you pay ${formatPrice(pricing.price)} only if you want to continue.`,
     },
     {
-      q: "How long is the internship, and is it online?",
-      a: "It's a 4-week virtual internship, done fully online from your own laptop. You build one real project, with a deliverable every week that your mentor reviews.",
+      q: "How long is the course, and is it online?",
+      a: "It's a 4-week project-based course, done fully online from your own laptop. You build one real project, with a deliverable every week that your mentor reviews.",
     },
     {
       q: "Which tracks can I choose?",
@@ -210,7 +214,7 @@ export const faq = {
     },
     {
       q: "Is there a stipend or a job guarantee?",
-      a: "No. It's a paid, project-based internship focused on real project experience — not a job-placement program.",
+      a: "No. It's a paid, project-based course focused on real project experience — not a job-placement program.",
     },
   ],
 } as const
@@ -231,7 +235,7 @@ export const footer = {
     { label: "Verify a certificate", href: "/verify" },
   ],
   socials: [
-    { platform: "linkedin", label: "LinkedIn", href: "https://www.linkedin.com/company/deviotech" },
+    { platform: "linkedin", label: "LinkedIn", href: "https://www.linkedin.com/company/devvytech" },
     { platform: "instagram", label: "Instagram", href: "https://www.instagram.com/devvytech" },
     { platform: "github", label: "GitHub", href: "https://github.com/devvytech" },
   ],
@@ -307,53 +311,87 @@ export const verifyPage = {
 } as const
 
 /* ------------------------------------------------------------------ */
-/* Legal pages — plain-language summaries. Review before going live.   */
+/* Legal pages — Privacy Policy and Program Terms & Conditions         */
 /* ------------------------------------------------------------------ */
 
 export const legalPages = {
   privacy: {
     title: "Privacy policy",
+    effectiveDate: "5 December 2026",
     sections: [
       {
-        heading: "What we collect",
-        body: "When you apply, we collect your name, email, phone number, college, year of study, GitHub username, optional LinkedIn URL, chosen track, skill level and your answer to why you want to join.",
+        heading: "1. Introduction and Scope",
+        body: `This Privacy Policy explains how ${site.name} ("we", "us", or "our") collects, uses, stores, and protects personal information when you visit ${site.url}, submit an application, or participate in the ${program.name}. By using our website or applying to a track, you consent to the practices described in this policy.`,
       },
       {
-        heading: "How we use it",
-        body: "We use this information to review your application, run the program, contact you about your batch and issue your certificate. We don't sell your data.",
+        heading: "2. Information We Collect",
+        body: `When you submit an application or use the Student Portal, we collect the following personal information directly from you:\n• Identity and Contact Data: Full name, email address, and phone number.\n• Academic and Professional Data: College or institution name, year of study, GitHub username, and optional LinkedIn profile URL.\n• Program Data: Selected learning track, self-reported skill level, optional referral code, assigned project, and documentation progress ticks.`,
       },
       {
-        heading: "Payments",
-        body: "Payments are processed by our payment partner. We never see or store your full card or UPI details.",
+        heading: "3. How We Use Your Information",
+        body: `We process your personal information strictly for legitimate educational and operational purposes:\n• To review your application and create your Student Portal account.\n• To contact you by phone or email to schedule your free 1:1 orientation session.\n• To assign projects, conduct code or design reviews, and provide mentorship across the ${program.durationLabel} course.\n• To issue and publicly verify your completion certificate.\n• To honour referral discounts and track referral rewards where applicable.`,
       },
       {
-        heading: "Certificates",
-        body: "If you earn a certificate, your name, track and issue date are shown publicly when someone verifies your certificate ID.",
+        heading: "4. Payments and Financial Data",
+        body: `Course fees are collected only after your free 1:1 session, directly via Unified Payments Interface (UPI) using a UPI QR code or payment link shared by us. We do not collect or store debit/credit card numbers, bank account passwords, or UPI PINs on our website. For accounting and verification purposes, we may record your payment status, date of payment, and UPI transaction reference ID.`,
       },
       {
-        heading: "Your choices",
-        body: `Email ${site.contactEmail} to access, correct or delete your data.`,
+        heading: "5. Public Certificate Verification",
+        body: `When you successfully complete the course and pass the final review, we issue a certificate bearing a unique Certificate ID. Anyone who enters this Certificate ID on our Verification page (${site.url}/verify) will be able to view your full name, completed track, project title, issue date, and verification status.`,
+      },
+      {
+        heading: "6. Data Sharing and Third-Party Service Providers",
+        body: `We do not sell, rent, or trade your personal information. We share data only with trusted infrastructure providers necessary to operate the platform:\n• Database and Authentication: Supabase (for secure storage of application records, portal authentication, and progress tracking).\n• Hosting: Vercel (for delivering the website and serverless API routes).\n• Email Delivery: Our transactional SMTP email provider (for sending portal login credentials and program updates).`,
+      },
+      {
+        heading: "7. Data Retention and Security",
+        body: `We retain application and student records for the duration of your participation and afterwards as needed to maintain the public certificate registry and comply with tax or legal obligations. If you apply but choose not to enrol after your 1:1 session, you may request deletion of your application data at any time. We implement reasonable technical and access controls, including Row-Level Security (RLS) and encrypted connections (HTTPS), to protect your data.`,
+      },
+      {
+        heading: "8. Your Rights and Contact",
+        body: `Under applicable Indian data protection laws (including the Digital Personal Data Protection Act, 2023), you have the right to access, correct, or request deletion of your personal data, or withdraw consent. To exercise these rights or ask questions about this Privacy Policy, contact us at ${site.contactEmail}.`,
       },
     ],
   },
   terms: {
-    title: "Program terms",
+    title: "Program terms & conditions",
+    effectiveDate: "5 December 2026",
     sections: [
       {
-        heading: "What the program is",
-        body: `${program.name} is a paid, project-based virtual internship focused on real project experience. It is not a job-placement program — there's no stipend and no job guarantee.`,
+        heading: "1. Nature of the Program",
+        body: `The ${program.name} is a ${program.durationLabel}, online, project-based educational course operated by ${site.name}. The program provides structured project specifications, technical documentation, and mentor code or design reviews. It is strictly an educational training program and does not constitute employment, a paid internship with a stipend, or a job-placement guarantee.`,
       },
       {
-        heading: "Your commitment",
-        body: `Plan for about 6–8 hours per week over ${program.durationLabel}. The work you submit must be your own.`,
+        heading: "2. Application and Free 1:1 Session",
+        body: `Submitting an application on ${site.url}/apply is free of charge. Upon applying, you receive access to the "Getting started" section of the Student Portal and are contacted by phone to schedule a free 1:1 session with a mentor. Neither submitting an application nor attending the 1:1 session obligates you to pay or enrol.`,
       },
       {
-        heading: "Certificates",
-        body: "A certificate is issued only after your final project passes review. Certificates can be revoked if work is found to be plagiarised.",
+        heading: "3. Course Fee and UPI Payment",
+        body: `If you choose to enrol after your 1:1 session, the course fee is ${formatPrice(pricing.price)} (or the applicable discounted amount if a valid referral code was applied at the time of application). Payment is made directly via UPI QR code or UPI ID shared during or after your 1:1 session. Full access to project briefs, week-by-week build guides, and mentor reviews unlocks once your payment is confirmed and your project is assigned.`,
       },
       {
-        heading: "Conduct",
-        body: "Be respectful with mentors and in code reviews. We may remove anyone who harasses others.",
+        heading: "4. Refund and Cancellation Policy",
+        body: `Because you only pay after attending the free 1:1 session and reviewing how the course works:\n• Full Refund Window: You may request a 100% refund within 48 hours of payment, provided you have not yet submitted your Week 1 deliverable for mentor review.\n• No Refund After Course Commencement: Once 48 hours have elapsed after payment or once your first mentor review has taken place, fees are non-refundable.\n• Batch Cancellation by Us: If ${site.name} cancels or cannot deliver your assigned track, you will receive a 100% refund.\n• How to Request: Email ${site.contactEmail} with your registered email and UPI transaction reference ID. Approved refunds are returned to the original UPI account within 5–7 business days.`,
+      },
+      {
+        heading: "5. Student Commitment and Original Work",
+        body: `You should expect to dedicate approximately 6–8 hours per week over the ${program.durationLabel} program. While you are encouraged to use AI coding and design tools as taught in the curriculum, you must understand, test, and be able to explain every line of code or design decision you submit. Submitting copied repositories, someone else's project, or work you cannot explain in review is treated as plagiarism.`,
+      },
+      {
+        heading: "6. Intellectual Property",
+        body: `• Your Project Code: You retain ownership of the original code, case studies, and designs you create for your project, and you are encouraged to publish them on your personal GitHub or portfolio.\n• Platform Materials: All course documentation, walkthroughs, diagrams, project briefs, and platform code on ${site.url} belong to ${site.name}. You may not copy, redistribute, resell, or publish our internal portal documentation.`,
+      },
+      {
+        heading: "7. Certificates and Revocation",
+        body: `A verifiable certificate of completion is awarded only after your final Week 4 submission passes mentor review against the track's submission checklist. If a submission does not pass on the first review, you will receive specific feedback and a second attempt. ${site.name} reserves the right to withhold or revoke a certificate if work is later found to be plagiarised or falsified.`,
+      },
+      {
+        heading: "8. Code of Conduct",
+        body: `Students must communicate respectfully with mentors and staff during 1:1 calls, emails, and pull-request or design reviews. Harassment, abusive language, or repeated dishonesty may result in immediate removal from the course without a refund.`,
+      },
+      {
+        heading: "9. Limitation of Liability and Governing Law",
+        body: `To the maximum extent permitted by law, ${site.name}'s total liability for any claim arising out of the program shall not exceed the course fee actually paid by you (${formatPrice(pricing.price)}). These Terms are governed by the laws of India. Any questions regarding these Terms may be directed to ${site.contactEmail}.`,
       },
     ],
   },

@@ -114,11 +114,11 @@ export function ApplyForm({ initialTrack, initialReferralCode }: { initialTrack?
               name="phone"
               render={({ field }) => (
                 <FormItem>
-                  <FormLabel>Phone (WhatsApp)</FormLabel>
+                  <FormLabel>Phone number</FormLabel>
                   <FormControl>
                     <Input type="tel" inputMode="tel" autoComplete="tel" placeholder="+91 98765 43210" className="h-11" {...field} />
                   </FormControl>
-                  <FormDescription className="text-xs">To schedule your 1:1 session.</FormDescription>
+                  <FormDescription className="text-xs">We&apos;ll call you to schedule your 1:1 session.</FormDescription>
                   <FormMessage />
                 </FormItem>
               )}

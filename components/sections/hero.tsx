@@ -101,7 +101,7 @@ export function Hero() {
                 />
               </span>
               <div className="min-w-0">
-                <p className="label-mono text-muted-foreground">Certificate</p>
+                <p className="label-mono text-muted-foreground">Sample certificate</p>
                 <p className="mt-0.5 truncate font-mono text-sm font-medium">DEVVY-2026-0001</p>
                 <p className="mt-1 flex items-center gap-1.5 text-xs text-brand-text">
                   <BadgeCheck className="size-3.5 shrink-0" aria-hidden="true" />
@@ -109,7 +109,7 @@ export function Hero() {
                 </p>
               </div>
               <Link
-                href="/verify"
+                href="/verify?id=DEVVY-2026-0001"
                 className="ml-auto flex shrink-0 items-center gap-1.5 rounded-full border px-3.5 py-2 label-mono text-muted-foreground transition-colors hover:border-brand/50 hover:text-brand-text focus-visible:ring-3 focus-visible:ring-ring/50 focus-visible:outline-none"
               >
                 Verify

@@ -25,6 +25,7 @@ import { SiGithub, SiReact, SiVite } from "react-icons/si"
 
 import { Board, Browser, EmailCompose, Mark, Menu, MONO_FONT } from "@/components/docs/screens/kit"
 import { MENTOR_EMAIL } from "@/components/docs/screens/welcome"
+import { mentorContact } from "@/data/site"
 import { PROJECT, SERVER, term, USER } from "@/components/docs/screens/fullstack"
 import { VSCode, type TermLine, type TreeNode, type VSCodeProps } from "@/components/docs/screens/vscode"
 import type { OS } from "@/data/docs/types"
@@ -38,7 +39,7 @@ import { cn } from "@/lib/utils"
 
 type Screen = (os: OS) => React.ReactNode
 
-const MENTOR = "devvy-mentor"
+const MENTOR = mentorContact.githubUsername
 const REPO = `${USER}/my-fullstack-app`
 
 /* ------------------------------------------------------------------ */

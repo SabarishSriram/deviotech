@@ -47,6 +47,12 @@ export type ApplicationRow = {
   referral_code?: string | null
   /** Rupees off the price, fixed when they applied (migration 004) */
   discount?: number
+  /** When the fee was recorded as paid (migration 005), or null */
+  paid_at?: string | null
+  /** Rupees the student actually paid (migration 005) */
+  amount_paid?: number | null
+  /** UPI reference from your bank or UPI app (migration 005) */
+  upi_transaction_id?: string | null
 }
 
 /** A row of the `referral_codes` table — see supabase/migrations/004_referrals.sql. */

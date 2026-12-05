@@ -1,3 +1,4 @@
+import { mentorContact } from "@/data/site"
 import type { OS, WalkAction, WalkPart, WalkStep } from "@/data/docs/types"
 
 /*
@@ -103,7 +104,7 @@ export function collaboratorStep(screen: string): WalkStep {
     title: "Add your mentor to the repository",
     why: "Your mentor reviews every pull request you open. GitHub only lets you ask them for a review once they're a collaborator on the repo — and they need to accept your invite first, so you send it now.",
     actions: [
-      { text: "Your mentor's GitHub username is in the welcome email we sent you." },
+      { text: `Your mentor's GitHub username is ${mentorContact.githubUsername}.` },
       { text: "On your repository page, click Settings at the top, then Collaborators in the left menu (1)." },
       { text: "Click Add people, type your mentor's GitHub username (2), and click Add … to this repository (3)." },
     ],

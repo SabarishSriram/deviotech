@@ -12,7 +12,18 @@ export type Certificate = {
   project: string
   issueDate: string // ISO date
   status: "verified" | "revoked"
+  sample?: boolean
 }
 
-// Empty until real certificates are issued. Every ID shows "not found" until then.
-export const certificates: Certificate[] = []
+// Includes the sample certificate shown on the home page so visitors can test /verify.
+export const certificates: Certificate[] = [
+  {
+    id: "DEVVY-2026-0001",
+    studentName: "Sample Student (Demo)",
+    track: "full-stack",
+    project: "Job application tracker",
+    issueDate: "2026-11-15",
+    status: "verified",
+    sample: true,
+  },
+]

@@ -105,3 +105,11 @@ alter table public.applications
   add column if not exists discount integer not null default 0 check (discount >= 0);
 
 create index if not exists applications_referral_code_idx on public.applications (referral_code);
+
+-- Payment record (also in migrations/005_payments.sql)
+alter table public.applications add column if not exists paid_at timestamptz;
+alter table public.applications
+  add column if not exists amount_paid integer check (amount_paid >= 0);
+alter table public.applications
+  add column if not exists upi_transaction_id text
+    check (upi_transaction_id is null or char_length(upi_transaction_id) between 4 and 60);

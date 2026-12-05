@@ -106,7 +106,7 @@ function CertificateCard({ certificate }: { certificate: Certificate }) {
           }
         >
           {verified ? <BadgeCheck aria-hidden="true" /> : <CircleX aria-hidden="true" />}
-          {verified ? "Verified" : "Revoked"}
+          {verified ? (certificate.sample ? "Verified · Sample" : "Verified") : "Revoked"}
         </Badge>
       </div>
       <dl className="relative mt-6 grid gap-4 border-t pt-6 sm:grid-cols-2">

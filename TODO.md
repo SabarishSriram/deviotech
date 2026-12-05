@@ -15,30 +15,48 @@ Launch checklist, from a full review of the site on 2026-11-13. Do the **Before 
 
 ### Be honest in what you claim
 - [ ] **"250+ students enrolled"** shows on the home page and the Apply page (`hero.stats` and the apply page in `data/site.ts`). Use your real number, or replace it with something true (for example "9 tracks"). Misleading claims in ads can break advertising rules (ASCI) and consumer law.
-- [ ] **Sample certificate ID on the home page.** The fake "Aarav Sharma" certificate is removed (2026-12-04), so `/verify` now says "not found" for every ID. But the home page hero widget and the "Get certified" step still show `DEVVY-2026-0001` with "Verified", and the verify box uses it as its example. Label those as a sample, or change the wording, so visitors don't try it and get "not found".
+- [x] **Sample certificate ID on the home page.** Added `DEVVY-2026-0001` as an explicit sample certificate (`Sample Student (Demo)`) in `data/certificates.ts`, labelled the hero chip "Sample certificate", and linked its Verify button to `/verify?id=DEVVY-2026-0001` (2026-12-05).
 - [ ] **"Senior developer mentors", "resume review", "code reviews"** — make sure you can deliver each promise on the home page for every student you take on.
-- [ ] **"Course" or "internship".** The site is mixed: page titles, search descriptions, share images, structured data and `public/certificate-template.svg` say "course"; the FAQ, the program terms, the program name in `data/site.ts` and the certificate picture in `components/docs/screens/welcome.tsx` say "internship". Pick one and make every place match.
+- [x] **"Course" or "internship".** Unified to "course" across `data/site.ts` (2026-12-05). (Note: the certificate mockup in `components/docs/screens/welcome.tsx` still says "PROJECT INTERNSHIP PROGRAM" — tracked under Student portal & docs below.)
 
 ### Take payments and protect yourself
 - [x] **Payments: decided (2026-11-24).** No online checkout. Students pay ₹499 by UPI after the free 1:1 session (on the call, or by a UPI link you send), and you mark them Paid in admin. No Razorpay, so no Razorpay KYC or required pages.
-- [ ] **Payment hygiene.** Use a UPI ID in the business's name (not a personal one) if you can; check the money has actually arrived before marking someone Paid; send a short receipt (amount, date, UPI transaction ID, what they paid for). Optional code later: a "UPI transaction ID" field on the admin application page, and removing the unused Razorpay placeholder in `lib/payment.ts`.
-- [ ] **Refund and cancellation policy.** There isn't one. Say exactly when someone can get the ₹499 back (for example, before week 1 starts) and how (UPI refund to the same account, within N days). Still needed without Razorpay: it builds trust and consumer law expects it.
+- [x] **Dynamic UPI QR generator (2026-12-05).** New **Payments** tab in admin (`/admin/payments`) lists students, calculates the exact fee after any referral discount, and renders a scannable UPI QR. Default UPI ID is `pricing.upiId` in `data/site.ts` (`vbsabarishsriram-2@okaxis`); `NEXT_PUBLIC_UPI_ID` overrides it, and it can also be typed in the tab. Not yet scanned with a real UPI app.
+- [x] **Payment record (2026-12-05).** Admin can store the date, amount and UPI reference for each payment (`supabase/migrations/005_payments.sql`, adds `paid_at`, `amount_paid`, `upi_transaction_id` to `applications`). The Payments tab and each application page have a "Record payment" form; marking a student Paid from the status dropdown also saves the date and amount.
+- [ ] **Payment hygiene.** Use a UPI ID in the business's name (not a personal one) if you can; check the money has actually arrived before recording a payment; send a short receipt (amount, date, UPI transaction ID, what they paid for). Remove the unused Razorpay placeholder in `lib/payment.ts`. Refunds aren't recorded anywhere yet.
+- [x] **Refund and cancellation policy.** Included in `/legal/terms` Section 4 (2026-12-05).
 - [ ] **Contact page with who you are.** Your business or legal name, an address, an email and a phone or WhatsApp number. It builds trust — people are paying you by UPI directly.
-- [ ] **Fuller terms.** `/legal/terms` is four short paragraphs. Add payments, refunds (link the policy), what happens if you cancel a batch, certificates, governing law, and an effective date. The code itself says "review before going live" — have someone check it.
-- [ ] **Fuller privacy policy.** Add who processes data for you (Supabase for the database, your email provider), how long you keep applications, how to delete your data, and a date.
+- [x] **Fuller terms.** `/legal/terms` updated with formal program terms covering UPI payments, refunds & cancellations, intellectual property, certificates, conduct, liability, governing law, and effective date (2026-12-05).
+- [x] **Fuller privacy policy.** `/legal/privacy` updated with accurate fields collected (removed `motivation`), UPI payment handling (no third-party payment gateway claim), data processors (Supabase, Vercel, SMTP), data retention, DPDP Act rights, and effective date (2026-12-05).
 - [ ] **Footer on every public page.** Privacy, Terms and Contact only appear on the home page (`app/(site)/page.tsx`). Someone arriving from an ad on a track page can't find them. Move `SiteFooter` into `app/(site)/layout.tsx`.
 
 ### Fix the broken bits
-- [ ] **Social links.** `github.com/devvytech` is a 404 (the account doesn't exist), LinkedIn points to the old `/company/deviotech`, and Instagram couldn't be checked automatically — open it yourself. Create the accounts, or remove the links from `footer.socials` in `data/site.ts`.
+- [ ] **Social links.** `https://github.com/devvytech` now exists and LinkedIn is `https://www.linkedin.com/company/devvytech` (2026-12-05). Instagram couldn't be checked automatically — open it yourself, and remove it from `footer.socials` in `data/site.ts` if it's wrong.
 - [ ] **Certificates can't actually be issued.** There's no certificates table, no way to issue one from admin, and the verify page reads a hard-coded list (`data/certificates.ts`). Needed before your first batch finishes: a table, an Issue certificate button in admin, a PDF from `public/certificate-template.svg`, and verify reading from the database.
 - [ ] **Forgot password.** Students who lose their portal password are stuck. Add a "Forgot password?" link on `/portal/login` (Supabase has password-reset emails built in).
 
+### Student portal & docs discrepancies (to fix later)
+- [ ] **Welcome doc certificate illustration still says "internship".** In `components/docs/screens/welcome.tsx` (lines 263 and 269), the certificate illustration says "PROJECT INTERNSHIP PROGRAM" and "4-week project internship" instead of "course".
+- [x] **Missing "welcome email" with mentor email address.** The mentor email is now `hello@devvytech.in` in `data/site.ts` (2026-12-05), so the docs and the email illustration show a real address instead of "it's in the welcome email we sent you". No welcome email is sent; the mentor GitHub username is still described that way (see Review and support flow).
+- [ ] **Java track switches from VS Code to IntelliJ IDEA.** Java Setup (`components/docs/track-walkthroughs.ts`) and Troubleshooting (`data/docs/handbook-help.ts`) use VS Code, but Java Coding Standards (`data/docs/handbook-build.ts` line 260) tells students to format code in IntelliJ IDEA. Change the formatting step to VS Code (`Shift + Option + F` / `Shift + Alt + F`).
+- [ ] **Welcome doc sidebar picture is missing pages.** In `components/docs/screens/welcome.tsx` (lines 90–95) and `data/docs/welcome.ts` (line 48), the sidebar diagram omits "Build with AI" under *Building* and omits "Week 4" under *Your project*.
+- [ ] **Portal progress tracker bug for `rejected` and `paid` vs `active`.** In `app/(site)/portal/page.tsx` (lines 29–37), `rejected` still shows the "Now" badge on step 2 ("1:1 session"), and `paid` and `active` both have `progress = 3` so there is no visual change on the progress list when moving from Paid to Active.
+
+### Review and support flow (fix before the first batch starts)
+The docs already describe the flow: the student works in their own GitHub repository, invites a mentor GitHub account as a collaborator, opens a pull request, and emails the mentor the link. When stuck for 30 minutes, the student emails the mentor with a `[Track]` subject line and a screenshot. These pieces of that flow are missing.
+- [x] **Mentor email address.** Set to `hello@devvytech.in` in `data/site.ts` (2026-12-05). Every "email your mentor" step in the docs now shows this address.
+- [x] **Mentor GitHub username (2026-12-05).** The account `github.com/devvytech` now exists and is set as `mentorContact.githubUsername` in `data/site.ts`; the Setup step and the docs screenshots show it. Still to do on that account: turn on two-factor authentication, make sure its notification emails reach an inbox you check, and accept each student's invite.
+- [ ] **No record of weekly reviews.** Nothing stores whether Week 1–4 were submitted, reviewed or passed. The refund policy depends on "Week 1 submitted" and the certificate on "the final Week 4 submission passes review, with a second attempt", so admin needs a place to record this.
+- [ ] **No start date or weekly deadlines.** The program is 4 weeks, but nothing records when a student's 4 weeks begin or when each week's deliverable is due.
+- [ ] **Decide how the 1:1 session is arranged without a personal phone number.** The apply form requires a phone number and the site says "We'll call you". Options: arrange it by email and hold it on a video call, and make the phone number optional. The admin application page also links each phone number to WhatsApp; messaging a student from WhatsApp shows them your personal number.
+
 ### Your own setup
-- [ ] **Mentor email.** Put it in `mentorContact.email` in `data/site.ts`. Until then the docs say "your mentor's email address (it's in the welcome email we sent you)".
-- [ ] **Run the progress migration.** Paste `supabase/migrations/003_doc_progress.sql` into Supabase → SQL Editor and run it. Until then, "Mark as done" ticks only save in the student's browser.
-- [ ] **Run the referrals migration.** Paste `supabase/migrations/004_referrals.sql` into Supabase → SQL Editor and run it. The referral feature is already live (2026-12-04); until the migration runs, every referral code shows as "not valid" and the admin Referrals tab asks you to run it.
+- [x] **Mentor email.** Set to `hello@devvytech.in` in `data/site.ts` (2026-12-05).
+- [x] **Run the progress migration.** `doc_progress` exists in the database (checked 2026-12-05).
+- [x] **Run the referrals migration.** `applications.discount` exists in the database (checked 2026-12-05).
+- [ ] **Run the payments migration.** Paste `supabase/migrations/005_payments.sql` into Supabase → SQL Editor and run it. Until then the Payments tab says payment records aren't set up and the "Record payment" form is disabled (QR codes still work).
 - [ ] **Upgrade Next.js (security).** `next build` warns that 16.4.3 has a known security vulnerability. Run `next upgrade --agent=security` (ideally on a branch), build, and check the site.
-- [ ] **Portal still says WhatsApp.** The "New" and "Contacted" next-step messages in `app/(site)/portal/page.tsx` say we'll message on WhatsApp; you book the 1:1 by phone call. The apply form's phone field is also labelled "Phone (WhatsApp)".
+- [x] **Portal still says WhatsApp.** Changed to phone call in `app/(site)/portal/page.tsx`, `components/apply/apply-form.tsx`, and `lib/validations/apply.ts` (2026-12-05).
 - [ ] **Change the admin password** — on your laptop and on the host. The current one is weak.
 
 ## Strongly recommended for launch

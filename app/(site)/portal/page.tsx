@@ -37,8 +37,8 @@ const progress: Record<ApplicationStatus, number> = {
 }
 
 const nextStep: Record<ApplicationStatus, string> = {
-  new: "We'll message you on WhatsApp to schedule your free 1:1 session.",
-  contacted: "Check WhatsApp — we've reached out to schedule your free 1:1 session.",
+  new: "We'll call you to schedule your free 1:1 session.",
+  contacted: "We've tried reaching out by phone to schedule your free 1:1 session.",
   session_booked: "Your 1:1 is booked. After it, decide if you want to continue.",
   paid: "You're in. Your project brief and kickoff details are on the way.",
   active: "You're building. Ship your weekly deliverable and open a PR for review.",

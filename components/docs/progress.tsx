@@ -163,12 +163,18 @@ export function OverallProgress() {
   const os = useOs()
   if (!ctx) return null
   const { total, done, next } = count(ctx, os)
+  const pct = total ? Math.round((done / total) * 100) : 0
   return (
     <section className="mt-6 rounded-2xl border bg-card p-5">
-      <div className="flex flex-wrap items-center justify-between gap-3">
-        <p className="font-medium">
-          {done === total ? "All done 🎉" : done ? `${done} of ${total} steps done` : `${total} steps — tick each one as you finish it`}
-        </p>
+      <div className="flex flex-wrap items-end justify-between gap-3">
+        <div>
+          <p className="font-medium">
+            {done === total ? "All done 🎉" : done ? `${pct}% complete` : `${total} steps — tick each one as you finish it`}
+          </p>
+          <p className="mt-0.5 text-xs text-muted-foreground">
+            {done} of {total} steps ticked
+          </p>
+        </div>
         {next && done > 0 && (
           <a href={`#${stepAnchor(next.key)}`} className="inline-flex items-center gap-1.5 text-sm font-medium text-brand-text hover:underline">
             <RotateCcw className="size-3.5" aria-hidden="true" />

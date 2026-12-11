@@ -31,12 +31,12 @@ Launch checklist, from a full review of the site on 2026-11-13. Do the **Before 
 - [ ] **Footer on every public page.** Privacy, Terms and Contact only appear on the home page (`app/(site)/page.tsx`). Someone arriving from an ad on a track page can't find them. Move `SiteFooter` into `app/(site)/layout.tsx`.
 
 ### Fix the broken bits
-- [ ] **Social links.** `https://github.com/devvytech` now exists and LinkedIn is `https://www.linkedin.com/company/devvytech` (2026-12-05). Instagram couldn't be checked automatically — open it yourself, and remove it from `footer.socials` in `data/site.ts` if it's wrong.
+- [ ] **Social links.** Instagram removed (you don't have an account); LinkedIn is `https://www.linkedin.com/company/devvytech` and GitHub `https://github.com/devvytech` (2026-12-10). Both pages should still be opened once to confirm they're live.
 - [ ] **Certificates can't actually be issued.** There's no certificates table, no way to issue one from admin, and the verify page reads a hard-coded list (`data/certificates.ts`). Needed before your first batch finishes: a table, an Issue certificate button in admin, a PDF from `public/certificate-template.svg`, and verify reading from the database.
 - [ ] **Forgot password.** Students who lose their portal password are stuck. Add a "Forgot password?" link on `/portal/login` (Supabase has password-reset emails built in).
 
 ### Student portal & docs discrepancies (to fix later)
-- [ ] **Welcome doc certificate illustration still says "internship".** In `components/docs/screens/welcome.tsx` (lines 263 and 269), the certificate illustration says "PROJECT INTERNSHIP PROGRAM" and "4-week project internship" instead of "course".
+- [x] **Welcome doc certificate illustration says "course".** `components/docs/screens/welcome.tsx` now shows "PROJECT COURSE" and "4-week project course", matching `public/certificate-template.svg` (2026-12-10).
 - [x] **Missing "welcome email" with mentor email address.** The mentor email is now `hello@devvytech.in` in `data/site.ts` (2026-12-05), so the docs and the email illustration show a real address instead of "it's in the welcome email we sent you". No welcome email is sent; the mentor GitHub username is still described that way (see Review and support flow).
 - [ ] **Java track switches from VS Code to IntelliJ IDEA.** Java Setup (`components/docs/track-walkthroughs.ts`) and Troubleshooting (`data/docs/handbook-help.ts`) use VS Code, but Java Coding Standards (`data/docs/handbook-build.ts` line 260) tells students to format code in IntelliJ IDEA. Change the formatting step to VS Code (`Shift + Option + F` / `Shift + Alt + F`).
 - [ ] **Welcome doc sidebar picture is missing pages.** In `components/docs/screens/welcome.tsx` (lines 90–95) and `data/docs/welcome.ts` (line 48), the sidebar diagram omits "Build with AI" under *Building* and omits "Week 4" under *Your project*.

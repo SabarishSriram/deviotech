@@ -104,7 +104,12 @@ async function Portal() {
             </h1>
           </div>
           <form action={studentLogout}>
-            <Button type="submit" variant="outline" size="sm" className="rounded-full">
+            <Button
+              type="submit"
+              variant="ghost"
+              size="sm"
+              className="rounded-full border border-transparent text-muted-foreground hover:border-border hover:bg-muted hover:text-destructive"
+            >
               <LogOut aria-hidden="true" />
               Log out
             </Button>

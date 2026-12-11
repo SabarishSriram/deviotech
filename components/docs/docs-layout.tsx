@@ -19,7 +19,7 @@ export function DocsLayout({
 
   return (
     <div className="grid gap-8 font-sans text-sm lg:grid-cols-[15rem_minmax(0,1fr)]">
-      <aside className="lg:sticky lg:top-24 lg:self-start">
+      <aside className="lg:sticky lg:top-24 lg:max-h-[calc(100dvh-7rem)] lg:self-start lg:overflow-y-auto lg:overscroll-contain [scrollbar-width:thin]">
         {header}
         <nav aria-label="Docs" className="space-y-5">
           {groups.map((group) => (

@@ -236,7 +236,6 @@ export const footer = {
   ],
   socials: [
     { platform: "linkedin", label: "LinkedIn", href: "https://www.linkedin.com/company/devvytech" },
-    { platform: "instagram", label: "Instagram", href: "https://www.instagram.com/devvytech" },
     { platform: "github", label: "GitHub", href: "https://github.com/devvytech" },
   ],
 } as const
@@ -286,7 +285,7 @@ export const applyPage = {
 
 export const successPage = {
   title: "Application received",
-  description: "We've emailed your student portal login to your Gmail. Log in to see what's next.",
+  description: "We've emailed your student portal login to your email address. Log in to see what's next.",
   nextStepsTitle: "What happens next",
   nextSteps: [
     { title: "Login credentials", description: "Sent to your email — log in to the student portal with them." },

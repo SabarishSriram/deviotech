@@ -260,13 +260,13 @@ const certificate: Screen = () => (
         </span>
         Devvy Tech
       </p>
-      <p className="text-[9px] tracking-[0.25em] text-[#59636e]">PROJECT INTERNSHIP PROGRAM</p>
+      <p className="text-[9px] tracking-[0.25em] text-[#59636e]">PROJECT COURSE</p>
     </div>
     <p className="mt-6 text-[9px] tracking-[0.3em] text-[#59636e]">CERTIFICATE OF COMPLETION</p>
     <p className="mt-1 text-[26px] font-bold tracking-tight">Built it. Shipped it.</p>
     <p className="mt-3 text-[12px] text-[#59636e]">This certifies that</p>
     <p className="mt-1 text-[28px] font-bold">Asha Rao</p>
-    <p className="mt-2 text-[12px] text-[#424a53]">has completed the 4-week project internship in</p>
+    <p className="mt-2 text-[12px] text-[#424a53]">has completed the 4-week project course in</p>
     <p className="text-[15px] font-semibold" style={{ color: RED, fontFamily: MONO_FONT }}>
       Full-Stack Development
     </p>

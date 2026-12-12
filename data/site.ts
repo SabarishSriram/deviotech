@@ -409,7 +409,7 @@ export const legalPages = {
       },
       {
         heading: "4. Refund and Cancellation Policy",
-        body: `Because you only pay after attending the free 1:1 session and reviewing how the course works:\n• Full Refund Window: You may request a 100% refund within 48 hours of payment, provided you have not yet submitted your Week 1 deliverable for mentor review.\n• No Refund After Course Commencement: Once 48 hours have elapsed after payment or once your first mentor review has taken place, fees are non-refundable.\n• Batch Cancellation by Us: If ${site.name} cancels or cannot deliver your assigned track, you will receive a 100% refund.\n• How to Request: Email ${site.contactEmail} with your registered email and UPI transaction reference ID. Approved refunds are returned to the original UPI account within 5–7 business days.`,
+        body: `Because you only pay after attending the free 1:1 session and reviewing how the course works:\n• Refund Window: You may request a refund of 80% of the fee you paid within 48 hours of payment, provided you have not yet submitted your Week 1 deliverable for mentor review.\n• No Refund After Course Commencement: Once 48 hours have elapsed after payment or once your first mentor review has taken place, fees are non-refundable.\n• Batch Cancellation by Us: If ${site.name} cancels or cannot deliver your assigned track, you will receive a 100% refund.\n• How to Request: Email ${site.contactEmail} with your registered email and UPI transaction reference ID. Approved refunds are returned to the original UPI account within 5–7 business days.`,
       },
       {
         heading: "5. Student Commitment and Original Work",

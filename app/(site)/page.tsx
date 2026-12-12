@@ -1,6 +1,5 @@
 import type { Metadata } from "next"
 
-import { SiteFooter } from "@/components/layout/site-footer"
 import { BuildWithAi } from "@/components/sections/build-with-ai"
 import { Faq } from "@/components/sections/faq"
 import { Features } from "@/components/sections/features"
@@ -28,7 +27,6 @@ export default function Home() {
       <Faq />
       <FinalCta />
       <JsonLd data={[organization, website, faqPage]} />
-      <SiteFooter />
     </>
   )
 }

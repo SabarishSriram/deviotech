@@ -231,7 +231,7 @@ export const footer = {
   links: [
     { label: "Privacy", href: "/legal/privacy" },
     { label: "Terms", href: "/legal/terms" },
-    { label: "Contact", href: `mailto:${site.contactEmail}` },
+    { label: "Contact", href: "/contact" },
     { label: "Verify a certificate", href: "/verify" },
   ],
   socials: [
@@ -307,6 +307,45 @@ export const verifyPage = {
   button: "Verify",
   notFoundTitle: "Certificate not found",
   notFoundDescription: "Double-check the ID for typos. IDs look like DEVVY-2026-0001.",
+} as const
+
+/* ------------------------------------------------------------------ */
+/* Contact page                                                        */
+/* ------------------------------------------------------------------ */
+
+export const contactPage = {
+  eyebrow: "contact",
+  title: "Get in touch",
+  description: `Questions about the course, a referral code or your certificate? Email ${site.contactEmail} — a person reads every message.`,
+  emailLabel: "Email",
+  emailNote: "Replies within 24 hours, Monday to Saturday.",
+  founder: {
+    name: "Sabarish Sriram",
+    role: "Founder & mentor",
+    // TODO(launch): add the business's legal name and address, and a phone
+    // number you're happy to publish, once you have them.
+    bio: "I built this course and I review every pull request myself. If you email, you reach me directly.",
+  },
+  cards: [
+    {
+      title: "Before you apply",
+      description: "Not sure which track fits, or what you'll actually build? Ask first — applying is free and takes five minutes.",
+      href: "/apply",
+      linkLabel: "Apply free",
+    },
+    {
+      title: "Already applied?",
+      description: "Check your email for the portal login, then reply to that email if anything is unclear.",
+      href: "/portal",
+      linkLabel: "Student portal",
+    },
+    {
+      title: "Checking a certificate",
+      description: "Every certificate has an ID. Verify it on the site instead of emailing.",
+      href: "/verify",
+      linkLabel: "Verify a certificate",
+    },
+  ],
 } as const
 
 /* ------------------------------------------------------------------ */

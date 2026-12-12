@@ -4,17 +4,11 @@ import Link from "next/link"
 
 import { SectionHeading } from "@/components/section"
 import { contactPage, site } from "@/data/site"
-
 export const metadata: Metadata = {
   title: contactPage.title,
   description: contactPage.description,
   alternates: { canonical: "/contact" },
 }
-
-const links = [
-  { label: "LinkedIn", href: "https://www.linkedin.com/company/devvytech" },
-  { label: "GitHub", href: "https://github.com/devvytech" },
-]
 
 export default function ContactPage() {
   return (
@@ -64,24 +58,6 @@ export default function ContactPage() {
             </p>
           </Link>
         ))}
-
-        {/* Who you're talking to */}
-        <section className="rounded-2xl border bg-card p-6 sm:col-span-2">
-          <p className="font-mono text-xs tracking-wide text-muted-foreground">who you&apos;re talking to</p>
-          <p className="mt-2 font-semibold tracking-tight">
-            {contactPage.founder.name} <span className="font-normal text-muted-foreground">· {contactPage.founder.role}</span>
-          </p>
-          <p className="mt-1.5 text-sm text-pretty text-muted-foreground">{contactPage.founder.bio}</p>
-          <ul className="mt-4 flex flex-wrap gap-4 text-sm">
-            {links.map((link) => (
-              <li key={link.href}>
-                <a href={link.href} target="_blank" rel="noopener noreferrer" className="text-brand-text hover:underline">
-                  {link.label}
-                </a>
-              </li>
-            ))}
-          </ul>
-        </section>
       </div>
     </div>
   )
